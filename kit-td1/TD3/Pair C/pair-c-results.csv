@@ -1,0 +1,17 @@
+id,figure,value,unit,calculation
+T1,"call cost per question, 2. gpt-oss-120b alone",0.000398516,USD/question,kit-td1/TD3/Pair_A/configuration-table.csv line 3
+T2,"call cost per question, 8. optional fully priced quorum (gpt-oss-120b + gpt-oss-20b + qwen3.8-27b)",0.001558459,USD/question,kit-td1/TD3/Pair_A/configuration-table.csv line 9
+T3,"total per question at 200 USD/error, 2. gpt-oss-120b alone",10.000399,USD/question,0.000398516 + 1/20 x 200 + 0/20 x 2
+T4,"total per question at 200 USD/error, 8. optional fully priced quorum (gpt-oss-120b + gpt-oss-20b + qwen3.8-27b)",0.101558,USD/question,0.001558459 + 0/20 x 200 + 1/20 x 2
+T5,tipping point: cost of one error where configurations 2 and 8 cost the same,2.0232,USD/error,0.000398516 + 1/20 x E = 0.001558459 + 0/20 x E + 1/20 x 2
+T6,tipping point if the calls of configuration 8 cost 10 times more,2.3037,USD/error,same equation with 10 x the call cost of configuration 8
+U1,"95 % Wilson interval, wrong answers of configuration 8 (0 of 20)",0.0% to 16.1%,share of questions,"Wilson, n=20, z=1.96"
+U2,"95 % Wilson interval, wrong answers of configuration 2 (1 of 20)",0.9% to 23.6%,share of questions,"Wilson, n=20, z=1.96"
+U3,"95 % Wilson interval, no answers of configuration 8 (1 of 20)",0.9% to 23.6%,share of questions,"Wilson, n=20, z=1.96"
+U4,"cost of errors per question, configuration 8 at its upper bound",32.23,USD/question,0.1611 x 200
+U5,"total per question, configuration 8 at its upper bound",32.33,USD/question,0.001558459 + 0.1611 x 200 + 1/20 x 2
+U6,"total per question, configuration 2 at its upper bound",47.23,USD/question,0.000398516 + 0.2361 x 200 + 0/20 x 2
+U7,"total per question, configuration 8 at both upper bounds (errors and no answers)",32.70,USD/question,0.001558459 + 0.1611 x 200 + 0.2361 x 2
+U8,error rate of configuration 8 above which it costs more than configuration 2 as observed,4.95%,share of questions,(10.000399 - 0.001558459 - 0.10) / 200
+U9,questions with 0 wrong needed before the upper bound falls below that rate,74,questions,smallest n with z^2 / (n + z^2) < 0.0495; quick rule 3/n gives 61
+R1,review C: configuration 8 recomputed from traces-td1.csv x day-prices.csv,"0.031169180 (0.001558459 per question), 65 attempts, 7 refused",USD,"Pair A: 0.031169180, 65 attempts, 7 refused -> same"

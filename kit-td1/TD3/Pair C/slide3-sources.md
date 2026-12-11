@@ -1,34 +1,68 @@
-# TD 3 — Pair C: evidence for slide 3
+# TD 3 - Step 6: source of each figure of slide 3 (Pair C)
 
-This file maps the figures that belong to Pair C's analysis to the supplied evidence. Paths below are repository-relative; line numbers refer to the source files in the TD 3 repository. For generated values, the calculation is reproduced in `analysis.md` and by the formulas shown there.
+Slide 3 shows the tipping point and the uncertainty of the decision. Each figure has one line below, with
+its value, its evidence and its inputs. Paths start at the root of the repository. A trace is named by its
+`cell_id` (provider:model:question) in `kit-td1/TD1/traces-td1.csv`, because one SQL query can span several
+physical lines in that file.
 
-| Figure on slide 3 | Value and unit | Evidence / inputs |
-|---|---:|---|
-| Cost of a wrong customer-facing figure | 200 USD/error | `td3/decision.md`, section 1 (Pair B assumption; order of magnitude from Lecture 3, slide 33). Not a measured business cost. |
-| Cost of an abstention | 2 USD/abstention | `td3/decision.md`, section 1 (Pair B assumption). |
-| Configuration 2 outcomes | 19 correct, 1 wrong, 0 abstentions / 20 | `td3/decision.md`, section 2, configuration 2; recomputed outcome table in `configuration-table.csv`, row `2. gpt-oss-120b alone`. |
-| Configuration 8 outcomes | 19 correct, 0 wrong, 1 abstention / 20 | `td3/decision.md`, section 2, configuration 8; recomputed outcome table in `configuration-table.csv`, row `8. optional fully priced quorum...`. |
-| Configuration 2 API-equivalent call cost | $0.000398516 USD/question | `call-costs.csv`: all rows with `model_id=openai/gpt-oss-120b`; sum `api_equivalent_usd_ex_tax` ($0.007970320 USD) divided by 20 questions. Dated price: 2026-12-02, as recorded in `call-costs.csv` and `configuration-table.csv`. |
-| Configuration 8 API-equivalent call cost | $0.001558459 USD/question | `call-costs.csv`: rows for `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, and `qwen/qwen3.8-27b`; sum of `api_equivalent_usd_ex_tax` ($0.031169180 USD) divided by 20. Dated prices: 2026-12-02. |
-| Configuration 2 observed total | $10.000399 USD/question | Calculation: $0.000398516 + (1/20 × 200), using the cost and outcomes above. |
-| Configuration 8 observed total | 0.101558 USD/question | Calculation: $0.001558459 + (0/20 × 200) + (1/20 × 2). |
-| Tipping point | $2.023 USD/error | Calculation in `analysis.md`, section 1: solve `$0.000398516 + E/20 = $0.001558459 + 0.10`. |
-| Recommended configuration error frequency | 0 of 20 = 0% observed | `td3/decision.md`, section 2, configuration 8; Pair B's `correct/incorrect/abstentions` table in `configuration-table.csv`. |
-| Wilson 95% interval, 0 wrong of 20 | 0.0%–16.1% | Calculation in `analysis.md`, section 2, Wilson formula with n=20, z=1.96. |
-| Single-model comparison error frequency | 1 of 20 = 5% observed | `td3/decision.md`, section 2, configuration 2. |
-| Wilson 95% interval, 1 wrong of 20 | 0.9%–23.6% | Calculation in `analysis.md`, section 2, Wilson formula with n=20, z=1.96. |
-| Upper-bound error-cost contribution for configuration 8 | 32.226 USD/question | Calculation: Wilson upper bound (16.1%) × 200 USD/error. |
-| Upper-bound total for configuration 8 | $32.328 USD/question | Calculation: $0.001558459 call cost + 0.10 USD observed abstention cost + $32.226 upper-bound error cost. |
-| Wrong 3-of-5 consensus example | C02: accepted 0; reference 590320 euro cents | `vote-comparison-td2.csv` / supplied `vote-comparison-td2(1).csv`, row C02; `routing-rule-td2.md`, section 3, F2 explanation. |
-| Correlated-vote limitation | Two configuration-8 models are from OpenAI | `configurations.json`, configuration 8 limitations; `decision.md`, section 5. |
+**Commands, from the repository root:**
 
-## Reproduction
+```bash
+python kit-td1/TD3/Pair_A/build_configuration_table.py   # Pair A: configuration-table.csv and call-costs.csv
+python "kit-td1/TD3/Pair C/pair_c_analysis.py"           # Pair C: pair-c-results.csv (every figure below)
+```
 
-From the repository root, recompute the numeric Pair C values using the formulas in `analysis.md` and the following source files:
-- `td3/call-costs.csv`
-- `td3/configuration-table.csv`
-- `td3/decision.md`
+**Dated prices** (`kit-td1/TD3/day-prices.csv`, Groq Developer, 2026-12-02, source
+https://console.groq.com/docs/models): line 2 gpt-oss-120b (0.33 / 0.71 USD per million tokens in/out),
+line 3 gpt-oss-20b (0.17 / 0.36), line 4 qwen3.8-27b (0.80 / 4.00).
 
-The call-cost formula is `(input_tokens × input_price + output_tokens × output_price) / 1,000,000`, using the dated input/output prices on each row of `call-costs.csv`. Configuration call cost per question is the sum of the included call costs divided by 20, not by the number of successful answers.
+## Business costs and outcomes
 
-The Wilson calculation uses n=20 and z=1.96. The tipping-point equation and upper-bound cost are printed explicitly in `analysis.md`.
+| Figure | Value, unit | Evidence | Inputs |
+|---|---|---|---|
+| Cost of a wrong figure shown to a customer | 200 USD per error | `kit-td1/TD3/Pair B/decision.md`, line 14 | Pair B assumption (Lecture 3, slide 33), not a measured cost |
+| Cost of a question with no answer | 2 USD per question | `kit-td1/TD3/Pair B/decision.md`, line 15 | Pair B assumption (Lecture 3, slide 33), not a measured cost |
+| Configuration 2 (gpt-oss-120b alone): right / wrong / no answer | 19 / 1 / 0 of 20 | `kit-td1/TD3/Pair_A/configuration-table.csv`, line 3, columns `correct`, `incorrect`, `abstentions` | The wrong one is C11: cell `groq:openai/gpt-oss-120b:C11` returns 768850, the reference is 446690 (`kit-td1/TD1/reference-td1.csv`, line 12) |
+| Configuration 8 (2-of-3 quorum 120b + 20b + qwen): right / wrong / no answer | 19 / 0 / 1 of 20 | `kit-td1/TD3/Pair_A/configuration-table.csv`, line 9, same columns | The no answer is C11: cells `groq:openai/gpt-oss-120b:C11` (768850), `groq:openai/gpt-oss-20b:C11` (322160), `groq:qwen/qwen3.8-27b:C11` (446690). No value gets 2 votes, so the vote abstains |
+
+## Tipping point
+
+| Figure | Value, unit | Evidence | Inputs |
+|---|---|---|---|
+| Calls per question, configuration 2 | 0.000398516 USD per question | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 2 (T1), read from `kit-td1/TD3/Pair_A/configuration-table.csv`, line 3 | 20 calls of `kit-td1/TD3/Pair_A/call-costs.csv`, lines 2 to 21 (cells `groq:openai/gpt-oss-120b:C01` to `:C20`), sum 0.007970320 USD / 20; price: `day-prices.csv` line 2 |
+| Calls per question, configuration 8 | 0.001558459 USD per question | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 3 (T2), read from `kit-td1/TD3/Pair_A/configuration-table.csv`, line 9 | 65 attempts of `kit-td1/TD3/Pair_A/call-costs.csv`: lines 2 to 21 (gpt-oss-120b), 22 to 42 (gpt-oss-20b), 63 to 86 (qwen3.8-27b), sum 0.031169180 USD / 20. The 7 refused calls cost 0, their HTTP 429 is the proof: lines 40 (20b, C19), 78 and 79 (qwen, C16), 81 (C18), 83 (C19), 85 and 86 (C20). Prices: `day-prices.csv` lines 2, 3, 4 |
+| Total per question at 200 USD per error, configuration 2 | 10.000399 USD per question | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 4 (T3) | 0.000398516 + 1/20 x 200 + 0/20 x 2 |
+| Total per question at 200 USD per error, configuration 8 | 0.101558 USD per question | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 5 (T4) | 0.001558459 + 0/20 x 200 + 1/20 x 2 |
+| **Tipping point** (cost of one error where 2 and 8 cost the same) | **2.02 USD per error** | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 6 (T5); equation in `kit-td1/TD3/Pair C/analysis.md`, section 1 | 0.000398516 + E/20 = 0.001558459 + 1/20 x 2 |
+| Tipping point if the quorum's calls cost 10 times more | 2.30 USD per error | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 7 (T6) | same equation, 10 x 0.001558459 |
+
+## Uncertainty
+
+| Figure | Value, unit | Evidence | Inputs |
+|---|---|---|---|
+| **95 % interval, wrong answers of configuration 8** | **0.0 % to 16.1 %** (0 of 20) | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 8 (U1) | Wilson, n = 20, z = 1.96; 0 wrong from `configuration-table.csv`, line 9 |
+| 95 % interval, wrong answers of configuration 2 | 0.9 % to 23.6 % (1 of 20) | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 9 (U2) | Wilson, n = 20, z = 1.96; 1 wrong from `configuration-table.csv`, line 3 |
+| 95 % interval, no answers of configuration 8 | 0.9 % to 23.6 % (1 of 20) | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 10 (U3) | Wilson, n = 20, z = 1.96; 1 no answer from `configuration-table.csv`, line 9 |
+| **Cost of errors of configuration 8 at its upper bound** | **32.23 USD per question** | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 11 (U4) | 0.1611 x 200 |
+| Total of configuration 8 at its upper bound | 32.33 USD per question | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 12 (U5) | 0.001558459 + 0.1611 x 200 + 1/20 x 2 |
+| Total of configuration 2 at its upper bound | 47.23 USD per question | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 13 (U6) | 0.000398516 + 0.2361 x 200 |
+| Total of configuration 8, errors and no answers at their upper bounds | 32.70 USD per question | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 14 (U7) | 0.001558459 + 0.1611 x 200 + 0.2361 x 2 |
+| Error rate above which configuration 8 costs more than configuration 2 as observed | 4.95 % | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 15 (U8) | (10.000399 - 0.001558459 - 0.10) / 200 |
+| Questions with 0 wrong needed to bring the upper bound below 4.95 % | 74 questions | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 16 (U9) | smallest n with 1.96² / (n + 1.96²) < 0.0495 |
+
+## Limit shown on the slide
+
+| Figure | Value, unit | Evidence | Inputs |
+|---|---|---|---|
+| A quorum can agree on a wrong value | 3-of-5 quorum accepts 0 on C02, the reference is 590320 euro cents | `kit-td1/TD2/vote-comparison-td2.csv`, line 3 (C02) | cells `groq:openai/gpt-oss-20b:C02`, `openrouter:cohere/north-mini-code:free:C02`, `openrouter:dots-studio/dots-3-note-preview:free:C02`; reference `kit-td1/TD1/reference-td1.csv`, C02 |
+
+## Check of three links before the commit
+
+To be done by a member of the sub-group who did not write this file: open three links and check that the
+value is the one written above.
+
+| Link checked | Same value? | Checked by |
+|---|---|---|
+| | | |
+| | | |
+| | | |
