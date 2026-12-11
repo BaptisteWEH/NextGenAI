@@ -219,10 +219,11 @@ def main():
     out = args.out or ROOT / "kit-td1/TD3/Pair_A/configuration-table.csv"
     write_csv(out, COLUMNS, table)
 
-    print(f"{'configuration':36}{'right/wrong/none':>17}{'attempts':>9}{'refused':>8}{'coverage':>9}"
+    width = max(len(row["configuration"]) for row in table) + 1
+    print(f"{'configuration':{width}}{'right/wrong/none':>17}{'attempts':>9}{'refused':>8}{'coverage':>9}"
           f"{'API-eq./question':>18}{'known subtotal':>16}{'real spend':>11}")
     for row in table:
-        print(f"{row['configuration']:36}{row['correct']:>9}/{row['incorrect']}/{row['abstentions']:<5}"
+        print(f"{row['configuration']:{width}}{row['correct']:>9}/{row['incorrect']}/{row['abstentions']:<5}"
               f"{row['attempts']:>9}{row['access_failures']:>8}{row['coverage']:>9}"
               f"{row['api_equivalent_per_question_usd_ex_tax']:>18}{row['known_subtotal_usd_ex_tax'] or '-':>16}"
               f"{row['actual_spend_usd_ex_tax']:>11}")

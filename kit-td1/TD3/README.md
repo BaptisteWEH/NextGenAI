@@ -35,11 +35,11 @@ API-equivalent cost in USD excluding tax, at the prices of `day-prices.csv` (dat
 | 1. gpt-oss-20b alone | 18 / 2 / 0 | 21 (1) | 20/20 | 0.000208 | | 0 |
 | 2. gpt-oss-120b alone | 19 / 1 / 0 | 20 (0) | 20/20 | 0.000399 | | 0 |
 | 3. day model alone (ling-3.0-flash-sante) | 18 / 2 / 0 | 20 (0) | 0/20 | N/A | N/A | 0 |
-| 4. TD 2 quorum, 2 of 3: 120B, north-mini-code, qwen | 15 / 0 / 5 | 64 (6) | 38/58 | N/A | 0.027001 | 0 |
-| 5. quorum of the day, 2 of 3: 120B, 20B, day model | 19 / 0 / 1 | 61 (1) | 40/60 | N/A | 0.012139 | 0 |
+| 4. TD 2 quorum, 2 of 3 (gpt-oss-120b + north-mini-code + qwen3.8-27b) | 15 / 0 / 5 | 64 (6) | 38/58 | N/A | 0.027001 | 0 |
+| 5. quorum of the day, 2 of 3 (gpt-oss-120b + gpt-oss-20b + ling-3.0-flash-sante) | 19 / 0 / 1 | 61 (1) | 40/60 | N/A | 0.012139 | 0 |
 | 6. TD 2 routing rule, first route | 20 / 0 / 0 | 21 (1) | 20/20 | 0.000358 | | 0 |
-| 7. optional, 3 of 5: the five TD 1 models | 15 / 1 / 4 | 105 (7) | 58/98 | N/A | 0.031169 | 0 |
-| 8. optional, 2 of 3: 120B, 20B, qwen | 19 / 0 / 1 | 65 (7) | 58/58 | 0.001558 | | 0 |
+| 7. optional quorum, 3 of 5 (gpt-oss-120b + gpt-oss-20b + north-mini-code + qwen3.8-27b + dots-3-note) | 15 / 1 / 4 | 105 (7) | 58/98 | N/A | 0.031169 | 0 |
+| 8. optional fully priced quorum, 2 of 3 (gpt-oss-120b + gpt-oss-20b + qwen3.8-27b) | 19 / 0 / 1 | 65 (7) | 58/58 | 0.001558 | | 0 |
 
 The known subtotal covers the twenty questions together, for the calls that have a price. It is not
 the cost of the configuration.
