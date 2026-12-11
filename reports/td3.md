@@ -114,7 +114,12 @@ minutes). The times and the gesture are our assumptions; the business gives them
 
 **Recommended: configuration 8**, with its check: a figure is shown only if 2 of the 3 models return the
 same value; when the vote abstains, no figure is shown and a person answers, and there is no fallback model
-that could show a wrong figure. Line 6 is the cheapest figure of the table but it is not a real total (it
+that could show a wrong figure. A second, deterministic check applies to the value 0: the rows kept by the
+filters of each query are counted before the vote, and **a query that keeps no row gives no answer, never the
+value 0**. It catches the wrong consensus of C02; it also refuses a correct 0 (C06, C14), which then go to a
+person, and that has a price: configuration 8 would have three questions with no answer and cost 0.3166 USD
+per question instead of 0.1066. The totals of the table above do not include the extra row-count query, and
+they say so. Line 6 is the cheapest figure of the table but it is not a real total (it
 counts the first route only, not the calls of the checks our own TD 2 rule requires), and lines 3, 4, 5 and 7
 have an N/A cost. The three slides are
 [slides-td3.md](../kit-td1/TD3/slides-td3.md), rendered as
@@ -222,16 +227,20 @@ Unchanged since TD 1: [prompts-en.md](../kit-td1/TD1/prompts-en.md). No model wa
   depended on them had to be recomputed: Pair C's analysis and Pair B's review were re-run, the two decks
   and the slide source were re-aligned. Pair A's review of Pair C still quotes the figures at 200 and 2, as
   it was written at commit `2f7cfa5`.
-- **The check on the value 0 is not the same everywhere.** `decision.md` and `slides-td3.md` still say that
-  a value of 0 is accepted only if the period (or the selected customers) has no orders, while the analysis,
-  the French deck and T9/T10 of `pair-c-results.csv` use the stricter rule "a query that keeps no row gives
-  an abstention, never 0". Both cross-reviews asked for the stricter rule; adopting it in the three files
-  would give configuration 8 three abstentions and a tipping point of 6.32 USD. **Open.**
+- **The check on the value 0 was not the same everywhere during the session**, and that is the correction
+  that took the longest. The first version of the decision accepted a 0 when the period had no orders, while
+  the analysis and the French deck already used the stricter rule "a query that keeps no row gives an
+  abstention, never 0", which is the one of Pair A's review. Both cross-reviews asked for a single rule.
+  **Closed before the final commit**: the decision, the slide source and the English deck now state the
+  stricter rule, and the decision says what it costs (configuration 8 at three questions with no answer,
+  0.3166 USD per question, tipping point 2.12 when both configurations have the check and 6.32 when only the
+  quorum has it).
 - **Line 7 is in the outcomes table but not in the cost table** of `decision.md`, although Pair A asked for
   it in its review. **Open.**
 - **The README of `kit-td1/TD3/` does not name the review files**, and gives `decision.md` and `analysis.md`
   without their folders. **Open.**
-- A PowerPoint lock file, `kit-td1/TD3/~$slides-td3.pptx`, was committed by mistake.
+- A PowerPoint lock file, `kit-td1/TD3/~$slides-td3.pptx`, had been committed by mistake; it is removed
+  and `.gitignore` now ignores `~$*`.
 - The local copies of the assignment (`enonce-td3-en.html`, `.pdf`) are still the Beta version of
   2026-10-14; the `.md` was replaced by the final version.
 
@@ -245,7 +254,9 @@ checks remain. The day model's twenty lines are replays and line 3 of the table 
 because that model has no paid route. The panel of configuration 8 was chosen after seeing the results and
 two of its members share a maker, so its errors may be correlated and its 0 of 20 may be optimistic. The
 154 and 2.10 USD rest on assumed times and an assumed commercial gesture. The API-equivalent cost is not the
-real spend: the free plans made it 0, and we keep the two columns apart.
+real spend: the free plans made it 0, and we keep the two columns apart. The cost of the deterministic
+check on 0 is not counted in the totals: it is one row-count query per question, not a model call, and with
+it configuration 8 costs 0.3166 USD per question instead of 0.1066.
 
 ## Next steps
 

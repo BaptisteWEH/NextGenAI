@@ -16,6 +16,8 @@ ready-for-td1.txt
 *.pyc
 
 # Editor and operating-system files
+# Office lock files (~$slides.pptx), left behind by PowerPoint and LibreOffice
+~$*
 .vscode/
 .idea/
 .DS_Store

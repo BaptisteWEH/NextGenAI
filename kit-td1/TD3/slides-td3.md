@@ -53,7 +53,7 @@ But the two gpt-oss come from the same maker, and the day lines are replays.
 **The wrong consensus: C02, 3 of 5.** gpt-oss-20b, north-mini-code and dots-3-note all return **0**; the reference is **590320** cents. Three different SQL faults (customers aged 0, inverted birthday bounds, NULL date), each selecting no customer. The 2-of-3 panels are right on C02.
 **What would have detected it:**
 - the TD 2 canary: the model's SQL run on 4 synthetic customers around the reference date; only the exact age window returns 300 cents. It rejects the three C02 queries;
-- a deterministic check: accept 0 only if the selected customers have no order;
+- a deterministic check on the value 0: count the rows kept by the query — no row kept, no answer, never 0;
 - for a customer figure, the validated reference query of the family.
 
 **Agreement is not proof of correctness.** Abstention is not a detected error: it only says "no figure".
@@ -66,7 +66,7 @@ But the two gpt-oss come from the same maker, and the day lines are replays.
 
 **Cost of an error: 154 USD** per wrong figure shown to a customer · **cost of no answer: 2.10 USD** (a person answers by hand). Built from our shop and the French minimum wage ([decision.md](Pair%20B/decision.md), lines 14 and 15): the times and the gesture are assumptions, the two unit costs are not.
 
-**Configuration 8: 2-of-3 quorum gpt-oss-120b + gpt-oss-20b + qwen3.8-27b.** **Its check:** a figure is shown only if 2 of the 3 models return the same value. If the vote abstains, no figure is shown and a person answers, with no fallback model. A value of 0 is refused if the selected customers have orders.
+**Configuration 8: 2-of-3 quorum gpt-oss-120b + gpt-oss-20b + qwen3.8-27b.** **Its check:** a figure is shown only if 2 of the 3 models return the same value. If the vote abstains, no figure is shown and a person answers, with no fallback model. A value of 0 is shown only if the filters of the query keep rows: no row kept, no answer, never 0 (it refuses a correct 0, C06 and C14, and those questions go to a person; the price is in the analysis, T9).
 
 | Configuration (20 questions) | API-equivalent calls, USD/question | Real spend, USD/question | Wrong / no answer | **Total at 154 USD/error** |
 |---|---:|---:|---|---:|

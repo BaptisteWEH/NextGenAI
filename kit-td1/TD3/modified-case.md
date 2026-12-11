@@ -89,8 +89,9 @@ total = calls per question + (wrong / 20) x 154 + (no answer / 20) x 2.10
   vote abstains (8 of 20 here: C02, C10, C11, C15, C16, C17, C19, C20) **no figure is shown**: a person
   answers by hand, at 2.10 USD, and the customer gets a correct answer, later. There is no fallback model,
   so a fallback cannot show a wrong figure.
-- **Its second check, deterministic** (from the wrong consensus of C02): a value of 0 is accepted only if
-  the period contains orders; a query that keeps no row gives no answer, never the value 0.
+- **Its second check, deterministic** (from the wrong consensus of C02): count the rows kept by the
+  filters of each query; **a query that keeps no row gives no answer, never the value 0**. It refuses a
+  correct 0 too (C06, C14), and those questions go to a person.
 - **Why not the others.** Line 1 (15.40) and line 2 (2.10) have no check, and line 2 has no answer at all
   today. Lines 3, 4, 5 and 7 have no complete cost: the model that has no dated price makes the total N/A,
   and an N/A total is never compared as if it were a number, even when its known part is small (line 5, at

@@ -64,8 +64,9 @@ value stays in n and does not vote. For line 5, the twenty day-model lines of
 **Wrong consensus.** On C02, the 3-of-5 quorum (line 7) accepts the value 0: north-mini-code, gpt-oss-20b
 and dots-3-note agree on 0 while the reference is 590320
 ([vote-comparison-td2.csv](../../TD2/vote-comparison-td2.csv), line 3). Agreement is not proof of
-correctness. A deterministic check would have caught it: a revenue of 0 over a period that has orders
-is impossible (check that the period contains orders before accepting 0).
+correctness. A deterministic check would have caught it: the three queries keep no customer, so the sum
+they add is empty and `COALESCE` writes 0. Count the rows kept by the filters of the query, and give no
+answer when it keeps none: a 0 is then never shown without a row behind it (section 4).
 
 ## 3. Total cost per question
 
@@ -88,6 +89,12 @@ total = cost of calls per question + (wrong / 20) x 154 + (no answer / 20) x 2.1
 N/A: no dated paid price exists for north-mini-code or for the day model, so the call cost is not
 known. It is N/A, not 0.
 
+The totals count the calls and the abstentions of the vote. They do **not** include the extra query of the
+deterministic check on 0 of section 4: with that check, C06 and C14 become questions with no answer as well,
+configuration 8 has three of them and costs `0.001558459 + 3/20 x 2.10 = 0.316558` USD per question
+([T9](../Pair%20C/pair-c-results.csv)), the tipping point of section 4 stays at 2.12 when both
+configurations have the check, and the recommendation does not change.
+
 Example for line 8: `0.001558459 + 0 x 154 / 20 + 1 x 2.10 / 20 = 0.106558 USD per question`.
 
 The call cost is less than 0.002 USD per question everywhere it is known. The difference between the
@@ -100,8 +107,13 @@ configurations comes almost entirely from the cost of errors.
 - **Its check:** a value is shown to the customer only if at least 2 of the 3 models return it. When the
   vote abstains (1 of 20 here, C11), **no figure is shown**: the question goes to a person, who answers by
   hand (cost 2.10 USD). There is no fallback model, so a fallback cannot show a wrong figure.
-- **Additional deterministic check** (from the wrong consensus of C02): a value of 0 is accepted only if
-  the period contains no orders.
+- **Additional deterministic check on the value 0** (from the wrong consensus of C02): count the rows kept
+  by the filters of each query before the vote. **A query that keeps no row gives no answer, never the value
+  0.** It catches C02, where the three wrong queries select no customer and `COALESCE` turns the empty sum
+  into 0; it also refuses a correct 0, C06 and C14, whose right answer is 0 with no row behind it, and those
+  questions go to a person. Its price is [T9] of [Pair C/analysis.md](../Pair%20C/analysis.md), section 2:
+  configuration 8 then has three questions with no answer and costs 0.3166 USD per question. It is the same
+  rule in the analysis and on the three slides.
 
 **Why not the others:**
 
@@ -131,3 +143,5 @@ quorum.
   so their errors may be linked.
 - The day model lines are replayed (run of 2026-09-25), not calls of the day.
 - The reference values exist only on this test bench. In production, no reference exists.
+- The cost of the deterministic check is not counted in the totals: it is one row-count query per question,
+  not a model call. With it, configuration 8 costs 0.3166 USD per question instead of 0.1066.
