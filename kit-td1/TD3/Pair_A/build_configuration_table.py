@@ -3,9 +3,9 @@
 
 From the root of the repository:
 
-    python kit-td1/TD3/build_configuration_table.py
+    python kit-td1/TD3/Pair_A/build_configuration_table.py
 
-The files, the panels and the thresholds are read from kit-td1/TD3/configurations.json, the prices from
+The files, the panels and the thresholds are read from kit-td1/TD3/Pair_A/configurations.json, the prices from
 kit-td1/TD3/day-prices.csv. The vote is our TD 2 vote_k_sur_n and the routing is our TD 2 choose():
 both are imported, not copied. Every value is decided before it is compared with the reference.
 
@@ -20,7 +20,7 @@ from decimal import Decimal
 from pathlib import Path
 from types import SimpleNamespace
 
-ROOT = Path(__file__).resolve().parents[2]      # root of the repository
+ROOT = Path(__file__).resolve().parents[3]      # root of the repository
 MILLION = Decimal(1_000_000)
 COLUMNS = [
     "configuration", "panel", "threshold", "case_ids", "nature", "questions_submitted", "correct",
@@ -197,9 +197,9 @@ def call_lines(calls, prices):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--config", type=Path, default=ROOT / "kit-td1/TD3/configurations.json")
+    parser.add_argument("--config", type=Path, default=ROOT / "kit-td1/TD3/Pair_A/configurations.json")
     parser.add_argument("--withdrawn", help="model whose calls are all refused (modified case of the day)")
-    parser.add_argument("--out", type=Path, help="table to write (default: kit-td1/TD3/configuration-table.csv)")
+    parser.add_argument("--out", type=Path, help="table to write (default: kit-td1/TD3/Pair_A/configuration-table.csv)")
     args = parser.parse_args()
     if args.withdrawn and not args.out:
         parser.error("--withdrawn needs --out, so that the first table is kept")
@@ -209,14 +209,14 @@ def main():
     calls = load_calls(config["trace_files"], prices)
     references = {r["case_id"]: int(r["revenue_cents"]) for r in read_csv(config["reference_file"])}
     if not args.withdrawn:
-        write_csv(ROOT / "kit-td1/TD3/call-costs.csv", CALL_COLUMNS, call_lines(calls, prices))
+        write_csv(ROOT / "kit-td1/TD3/Pair_A/call-costs.csv", CALL_COLUMNS, call_lines(calls, prices))
     else:
         withdraw(calls, args.withdrawn)
     vote = load_module("kit_skeleton", config["vote_code"]).Orchestrateur.vote_k_sur_n
     routing = load_module("td2_routing", config["routing_code"])
     table = [evaluate(spec, sorted(references), calls, references, prices, config, vote, routing, args.withdrawn)
              for spec in config["configurations"]]
-    out = args.out or ROOT / "kit-td1/TD3/configuration-table.csv"
+    out = args.out or ROOT / "kit-td1/TD3/Pair_A/configuration-table.csv"
     write_csv(out, COLUMNS, table)
 
     print(f"{'configuration':36}{'right/wrong/none':>17}{'attempts':>9}{'refused':>8}{'coverage':>9}"

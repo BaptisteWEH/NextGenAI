@@ -9,20 +9,22 @@ TD 1, our TD 2 vote and routing rule, and the data of the day.
 From the root of the repository (Python standard library and `requests`, no network, no key):
 
 ```bash
-python kit-td1/TD3/build_configuration_table.py
+python kit-td1/TD3/Pair_A/build_configuration_table.py
 ```
 
-It rewrites `configuration-table.csv` and `call-costs.csv` and prints the summary below.
+It rewrites `Pair_A/configuration-table.csv` and `Pair_A/call-costs.csv` and prints the summary below.
 
 ## Files
+
+The data of the day stay here because the three pairs use them. The work of Pair A is in [Pair_A/](Pair_A/).
 
 | File | Content |
 |---|---|
 | [day-prices.csv](day-prices.csv), [traces-day-model.csv](traces-day-model.csv), [traces-day-model.jsonl](traces-day-model.jsonl), [modified-case-en.md](modified-case-en.md) | Data of the day, as received |
-| [configurations.json](configurations.json) | Configurations compared: panel, threshold, input files. Nothing is hard-coded in the script |
-| [build_configuration_table.py](build_configuration_table.py) | Computes the table. It imports `vote_k_sur_n` and the TD 2 routing rule, it does not copy them |
-| [configuration-table.csv](configuration-table.csv) | **The configuration table** (step 1) |
-| [call-costs.csv](call-costs.csv) | One line per call: tokens, dated price, cost. It links a total to its trace lines |
+| [configurations.json](Pair_A/configurations.json) | Configurations compared: panel, threshold, input files. Nothing is hard-coded in the script |
+| [build_configuration_table.py](Pair_A/build_configuration_table.py) | Computes the table. It imports `vote_k_sur_n` and the TD 2 routing rule, it does not copy them |
+| [configuration-table.csv](Pair_A/configuration-table.csv) | **The configuration table** (step 1) |
+| [call-costs.csv](Pair_A/call-costs.csv) | One line per call: tokens, dated price, cost. It links a total to its trace lines |
 
 ## Result
 

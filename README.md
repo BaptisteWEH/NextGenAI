@@ -78,7 +78,7 @@ python atelier-routage.py --rule kit
 TD 3, from the root of the repository (no network, no key):
 
 ```bash
-python kit-td1/TD3/build_configuration_table.py
+python kit-td1/TD3/Pair_A/build_configuration_table.py
 ```
 
 ## Completed work
