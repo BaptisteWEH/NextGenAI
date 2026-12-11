@@ -30,8 +30,8 @@ SINGLE = "2."   # gpt-oss-120b alone
 QUORUM = "8."   # 2-of-3 quorum gpt-oss-120b + gpt-oss-20b + qwen3.8-27b
 CHEAPEST = "1."  # gpt-oss-20b alone: also fully priced, checked as a third candidate
 
-ERROR_COST = Decimal(200)        # USD per wrong figure (Pair B, decision.md)
-ABSTENTION_COST = Decimal(2)     # USD per question answered by hand (Pair B, decision.md)
+ERROR_COST = Decimal(154)        # USD per wrong figure (Pair B, decision.md, 761eed1)
+ABSTENTION_COST = Decimal("2.10")  # USD per question answered by hand (Pair B, decision.md)
 QUESTIONS = 20
 Z = 1.96
 
@@ -39,13 +39,14 @@ Z = 1.96
 EXPECTED = {
     "calls_2": Decimal("0.000398516"),
     "calls_8": Decimal("0.001558459"),
-    "tipping": Decimal("2.0232"),
-    "tipping_x10": Decimal("2.3037"),
+    "tipping": Decimal("2.1232"),
+    "tipping_x10": Decimal("2.4037"),
     "wilson_0_of_20_hi": Decimal("0.1611"),
     "wilson_1_of_20_lo": Decimal("0.0088"),
     "wilson_1_of_20_hi": Decimal("0.2361"),
-    "breakeven_rate": Decimal("0.0495"),
-    "questions_needed": 74,
+    "u4": Decimal("24.81"), "u5": Decimal("24.92"), "u6": Decimal("36.37"), "u7": Decimal("25.31"),
+    "breakeven_rate": Decimal("0.0493"),
+    "questions_needed": 75,
 }
 
 
@@ -171,21 +172,22 @@ def main():
 
     # ---- 2. The tipping point ---------------------------------------------------
     e_star = tipping(calls_a, wrong_a, no_a, calls_b, wrong_b, no_b)
-    print("Tipping point, moving number = cost of one error E, abstention at 2 USD")
+    print(f"Tipping point, moving number = cost of one error E, abstention at {ABSTENTION_COST} USD")
     print(f"  configuration 2 : {calls_a.numerator / calls_a.denominator:.9f} + {wrong_a}/20 x E "
-          f"+ {no_a}/20 x 2")
+          f"+ {no_a}/20 x {ABSTENTION_COST}")
     print(f"  configuration 8 : {calls_b.numerator / calls_b.denominator:.9f} + {wrong_b}/20 x E "
-          f"+ {no_b}/20 x 2")
+          f"+ {no_b}/20 x {ABSTENTION_COST}")
     print(f"  E* = ({calls_b.numerator}/{calls_b.denominator} - {calls_a.numerator}/{calls_a.denominator}"
-          f" + {no_b - no_a}/20 x 2) / ({wrong_a - wrong_b}/20) = {float(e_star):.9f} USD per error")
+          f" + {no_b - no_a}/20 x {ABSTENTION_COST}) / ({wrong_a - wrong_b}/20) = "
+          f"{float(e_star):.9f} USD per error")
     print(f"  Pair C gives {EXPECTED['tipping']} USD per error")
     if f"{float(e_star):.4f}" != f"{EXPECTED['tipping']:.4f}":
         findings.append("tipping point: our value differs from Pair C's")
     print()
 
-    for label, e in (("below the tipping point, E = 0 USD", Decimal(0)),
-                     ("at the tipping point, E = 2.0232 USD", Decimal("2.0232")),
-                     ("our use case, E = 200 USD", ERROR_COST)):
+    for label, e in ((f"below the tipping point, E = 0 USD", Decimal(0)),
+                     (f"at the tipping point, E = {e_star:.4f} USD", e_star),
+                     (f"our use case, E = {ERROR_COST} USD", ERROR_COST)):
         ta = total(calls_a, wrong_a, no_a, e)
         tb = total(calls_b, wrong_b, no_b, e)
         cheaper = "configuration 2" if ta < tb else ("configuration 8" if tb < ta else "neither")
@@ -204,8 +206,11 @@ def main():
     e_star_c = tipping(calls_c, int(c["incorrect"]), int(c["abstentions"]), calls_b, wrong_b, no_b)
     print(f"  control, not in Pair C's section 1: configuration 1 (gpt-oss-20b alone) against 8")
     print(f"    {float(calls_c):.9f} + {c['incorrect']}/20 x E = {float(calls_b):.9f} + "
-          f"{b['abstentions']}/20 x 2  ->  E* = {float(e_star_c):.4f} USD per error")
-    print(f"    at 200 USD per error: 1 -> {float(total(calls_c, int(c['incorrect']), int(c['abstentions']))):.4f}, "
+          f"{b['abstentions']}/20 x {ABSTENTION_COST}  ->  E* = {float(e_star_c):.4f} USD per error")
+    if f"{float(e_star_c):.4f}" != "1.0635":
+        findings.append("configuration 1 against 8: our value differs from Pair C's T8 (1.0635)")
+    print(f"    at {ERROR_COST} USD per error: 1 -> "
+          f"{float(total(calls_c, int(c['incorrect']), int(c['abstentions']))):.4f}, "
           f"8 -> {float(total(calls_b, wrong_b, no_b)):.4f} USD per question")
     print()
 
@@ -228,11 +233,14 @@ def main():
     print("Decomposition of the tipping point")
     print(f"  difference of call costs        : {float(delta_calls):.9f} USD per question -> "
           f"{float(delta_calls * QUESTIONS):.4f} USD of the tipping point")
-    print(f"  difference of no answers (1 of 20 x 2 USD): {float(Fraction(no_b - no_a, QUESTIONS) * 2):.9f} "
-          f"USD per question -> {float(Fraction(no_b - no_a, QUESTIONS) * 2 * QUESTIONS):.4f} USD")
-    print("  E* = 0.0232 + 2 x (no answers of 8 - no answers of 2):")
+    abst_gap = Fraction(no_b - no_a, QUESTIONS) * Fraction(ABSTENTION_COST)
+    print(f"  difference of no answers ({no_b - no_a} of 20 x {ABSTENTION_COST} USD): "
+          f"{float(abst_gap):.9f} USD per question -> {float(abst_gap * QUESTIONS):.4f} USD")
+    print(f"  E* = {float(delta_calls * QUESTIONS):.4f} + {ABSTENTION_COST} x "
+          f"(no answers of 8 - no answers of 2):")
     for gap in (0, 1, 2, 3, 4):
-        print(f"    gap of {gap} of 20: E* = {float(e_star + Fraction(2 * (gap - (no_b - no_a)) )):.4f} USD per error")
+        print(f"    gap of {gap} of 20: E* = "
+              f"{float(e_star + Fraction(ABSTENTION_COST) * (gap - (no_b - no_a))):.4f} USD per error")
     after_fix_a, after_fix_b = 2, 3     # Pair A's review: C06 and C14 also abstain
     e_star_after = tipping(calls_a, wrong_a, after_fix_a, calls_b, wrong_b, after_fix_b)
     print(f"  with Pair A's suggested zero check (2 no answers for 2, 3 for 8): "
@@ -259,9 +267,17 @@ def main():
             + Fraction(Decimal(str(hi_ab))) * Fraction(ABSTENTION_COST))
     print(f"  configuration 8 at its upper bound: errors {float(Fraction(Decimal(str(hi_b))) * Fraction(ERROR_COST)):.2f}, "
           f"total {float(hi_total):.2f} USD per question")
-    print(f"    with the rounded 16.1 %: errors {0.161 * 200:.2f}, total {0.161 * 200 + 0.10 + 0.001558459:.2f}")
+    rounded = Fraction(Decimal("0.161"))        # what the rounded 16.1 % would give, for comparison
+    rounded_total = float(rounded * Fraction(ERROR_COST)
+                          + Fraction(no_b, QUESTIONS) * Fraction(ABSTENTION_COST) + calls_b)
+    print(f"    with the rounded 16.1 %: errors {float(rounded * Fraction(ERROR_COST)):.2f}, "
+          f"total {rounded_total:.2f} USD per question")
     print(f"    at both upper bounds (errors and no answers): {float(both):.2f} USD per question")
     print(f"  configuration 2 at its upper bound: {float(hi_a_total):.2f} USD per question")
+    for label, mine in (("u4", Fraction(Decimal(str(hi_b))) * Fraction(ERROR_COST)), ("u5", hi_total),
+                        ("u6", hi_a_total), ("u7", both)):
+        if f"{float(mine):.2f}" != f"{EXPECTED[label]:.2f}":
+            findings.append(f"{label.upper()}: our value is {float(mine):.2f}, Pair C writes {EXPECTED[label]}")
     print()
 
     observed_a = total(calls_a, wrong_a, no_a)
