@@ -1,6 +1,7 @@
 # TD 3 - Step 6: source of each figure of slide 3 (Pair C)
 
-Slide 3 shows the tipping point and the uncertainty of the decision. Each figure has one line below, with
+Slide 3 ([slides-td3.md](../slides-td3.md), third slide) shows the recommended configuration, its tipping
+point and the uncertainty of the decision. Each figure has one line below, with
 its value, its evidence and its inputs. Paths start at the root of the repository. A trace is named by its
 `cell_id` (provider:model:question) in `kit-td1/TD1/traces-td1.csv`, because one SQL query can span several
 physical lines in that file.
@@ -30,10 +31,11 @@ line 3 gpt-oss-20b (0.17 / 0.36), line 4 qwen3.8-27b (0.80 / 4.00).
 | Figure | Value, unit | Evidence | Inputs |
 |---|---|---|---|
 | Calls per question, configuration 2 | 0.000398516 USD per question | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 2 (T1), read from `kit-td1/TD3/Pair_A/configuration-table.csv`, line 3 | 20 calls of `kit-td1/TD3/Pair_A/call-costs.csv`, lines 2 to 21 (cells `groq:openai/gpt-oss-120b:C01` to `:C20`), sum 0.007970320 USD / 20; price: `day-prices.csv` line 2 |
-| Calls per question, configuration 8 | 0.001558459 USD per question | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 3 (T2), read from `kit-td1/TD3/Pair_A/configuration-table.csv`, line 9 | 65 attempts of `kit-td1/TD3/Pair_A/call-costs.csv`: lines 2 to 21 (gpt-oss-120b), 22 to 42 (gpt-oss-20b), 63 to 86 (qwen3.8-27b), sum 0.031169180 USD / 20. The 7 refused calls cost 0, their HTTP 429 is the proof: lines 40 (20b, C19), 78 and 79 (qwen, C16), 81 (C18), 83 (C19), 85 and 86 (C20). Prices: `day-prices.csv` lines 2, 3, 4 |
-| Total per question at 200 USD per error, configuration 2 | 10.000399 USD per question | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 4 (T3) | 0.000398516 + 1/20 x 200 + 0/20 x 2 |
-| Total per question at 200 USD per error, configuration 8 | 0.101558 USD per question | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 5 (T4) | 0.001558459 + 0/20 x 200 + 1/20 x 2 |
-| **Tipping point** (cost of one error where 2 and 8 cost the same) | **2.02 USD per error** | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 6 (T5); equation in `kit-td1/TD3/Pair C/analysis.md`, section 1 | 0.000398516 + E/20 = 0.001558459 + 1/20 x 2 |
+| Calls per question, configuration 8 (back to the tokens) | 0.001558459 USD per question | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 3 (T2), read from `kit-td1/TD3/Pair_A/configuration-table.csv`, line 9; recomputed from the raw traces in line 17 (R1) | Trace lines whose tokens are added, in `kit-td1/TD1/traces-td1.csv`: cells `groq:openai/gpt-oss-120b:C01` to `:C20` (20 calls, 12814 tokens in, 5270 out), `groq:openai/gpt-oss-20b:C01` to `:C20` (20 calls, 12814 in, 5528 out), `groq:qwen/qwen3.8-27b:C01` to `:C20` (18 answered calls, 11348 in, 2488 out). Total 36976 in, 13286 out (`configuration-table.csv`, line 9). Cost per call: `kit-td1/TD3/Pair_A/call-costs.csv`, lines 2 to 21, 22 to 42 and 63 to 86, sum 0.031169180 USD / 20. The 7 refused calls cost 0, their HTTP 429 is the proof: `call-costs.csv` lines 40 (20b, C19), 78 and 79 (qwen, C16), 81 (C18), 83 (C19), 85 and 86 (C20). Dated prices: `kit-td1/TD3/day-prices.csv` lines 2, 3, 4 |
+| Real spend per question, configurations 2 and 8 | 0 USD per question | `kit-td1/TD3/Pair_A/configuration-table.csv`, lines 3 and 9, column `actual_spend_usd_ex_tax` | Groq Free plan recorded on 2026-10-21: `kit-td1/TD1/five-model-summary-en.csv`, lines 2, 3 and 5, column `access_used`. Kept apart, never added to the API equivalent |
+| Total per question at 200 USD per error, configuration 2 | 10.000399 USD per question (10.0004 on the slide) | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 4 (T3) | 0.000398516 + 1/20 x 200 + 0/20 x 2 |
+| Total per question at 200 USD per error, configuration 8 | 0.101558 USD per question (0.1016 on the slide) | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 5 (T4) | 0.001558459 + 0/20 x 200 + 1/20 x 2 |
+| **Tipping point** (cost of one error where 2 and 8 cost the same) | **2.02 USD per error** | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 6 (T5); equation in `kit-td1/TD3/Pair C/analysis.md`, section 1 | 0.000398516 + E/20 = 0.001558459 + 1/20 x 2. The use case is 200 / 2.02 = 99, about 100 times the tipping point |
 | Tipping point if the quorum's calls cost 10 times more | 2.30 USD per error | `kit-td1/TD3/Pair C/pair-c-results.csv`, line 7 (T6) | same equation, 10 x 0.001558459 |
 
 ## Uncertainty

@@ -26,8 +26,8 @@ Last attempt per cell. ✓ right · ✗ wrong value · inv = invalid SQL · 429 
 The other 9 questions (C01, C03–C07, C12–C14: period and product lists) are right for all six models.
 
 **Cause of the failures (read in the SQL of the traces).** Every wrong value is on an **age** question.
-- Age window wrong: no lower bound (north C08, C15; 120b C11), year difference without the birthday correction (qwen C10, C17; dots C10, C15), or **only the exact birthday** (day model C18: orders placed on the birthday only; C19: customers born on 2001-09-25 only, so 0).
-- Empty selection or NULL date, turned into 0 by `COALESCE` (20b, north and dots on C02; north C11, C19; qwen C15, C19; dots C09).
+- Age window wrong, for example: no lower bound (north C08, C15; 120b C11), year difference without the birthday correction (qwen C10, C17; dots C10, C15), or **only the exact birthday** (day model C18: orders placed on the birthday only; C19: customers born on 2001-09-25 only, so 0).
+- Empty selection or NULL date, turned into 0 by `COALESCE` (20b, north and dots on C02; north C11, C19; qwen C15; dots C09).
 - Invalid SQL (north C09, C10; dots C11, C19). The 429 are Groq Free limits (output tokens per minute), not errors.
 
 **Dated price of each paid route** (Groq Developer, 2026-12-02, console.groq.com/docs/models), USD per million tokens in / out: **gpt-oss-120b 0.33 / 0.71** · **gpt-oss-20b 0.17 / 0.36** · **qwen3.8-27b 0.80 / 4.00**. north-mini-code, dots-3-note and the day model: **no paid route** for the exact model, so cost N/A (never 0).
@@ -75,7 +75,7 @@ But the two gpt-oss come from the same maker, and the day lines are replays.
 
 **Tipping point: 2.02 USD per error.** `0.000399 + E/20 = 0.001558 + 1/20 × 2`. Below 2.02 USD, the single model is cheaper. Above, the quorum is cheaper. Our use case (200 USD) is ~100 times above: **quorum**.
 
-**Interval:** 0 wrong of 20 ⇒ 95 % Wilson interval **0 % to 16.1 %**. At 16.1 %, the quorum's errors would cost **32.23 USD/question**. That is still less than the single model at its own upper bound (23.6 % ⇒ 47.23 USD), so the decision holds when both are read the same way. But 20 questions do not prove it: it would take **74 questions with 0 wrong**.
+**Interval:** 0 wrong of 20 ⇒ 95 % Wilson interval **0 % to 16.1 %**. At 16.1 %, the quorum's errors would cost **32.23 USD/question**. That is still less than the single model at its own upper bound (23.6 % ⇒ 47.23 USD), so the decision holds when both are read the same way. But 20 questions do not prove it. The quorum beats the single model's observed 10.0004 only below **4.95 %** of errors, and showing that would take **74 questions with 0 wrong**.
 
 **What this work does not cover:**
 - 20 questions written for a test bench: not independent, not real traffic;
