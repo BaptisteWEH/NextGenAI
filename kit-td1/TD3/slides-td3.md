@@ -64,24 +64,24 @@ But the two gpt-oss come from the same maker, and the day lines are replays.
 
 # 3. The recommended configuration: a figure shown to a customer
 
-**Cost of an error: 200 USD** per wrong figure shown to a customer · **cost of no answer: 2 USD** (a person answers by hand). Assumptions (Lecture 3, slide 33), not measured costs.
+**Cost of an error: 154 USD** per wrong figure shown to a customer · **cost of no answer: 2.10 USD** (a person answers by hand). Built from our shop and the French minimum wage ([decision.md](Pair%20B/decision.md), lines 14 and 15): the times and the gesture are assumptions, the two unit costs are not.
 
 **Configuration 8: 2-of-3 quorum gpt-oss-120b + gpt-oss-20b + qwen3.8-27b.** **Its check:** a figure is shown only if 2 of the 3 models return the same value. If the vote abstains, no figure is shown and a person answers, with no fallback model. A value of 0 is refused if the selected customers have orders.
 
-| Configuration (20 questions) | API-equivalent calls, USD/question | Real spend, USD/question | Wrong / no answer | **Total at 200 USD/error** |
+| Configuration (20 questions) | API-equivalent calls, USD/question | Real spend, USD/question | Wrong / no answer | **Total at 154 USD/error** |
 |---|---:|---:|---|---:|
-| 2. gpt-oss-120b alone | 0.000399 | 0 | 1 / 0 | 10.0004 |
-| **8. quorum 120b + 20b + qwen** | **0.001558** | **0** | **0 / 1** | **0.1016** |
+| 2. gpt-oss-120b alone | 0.000399 | 0 | 1 / 0 | 7.7004 |
+| **8. quorum 120b + 20b + qwen** | **0.001558** | **0** | **0 / 1** | **0.1066** |
 
-**Tipping point: 2.02 USD per error.** `0.000399 + E/20 = 0.001558 + 1/20 × 2`. Below 2.02 USD, the single model is cheaper. Above, the quorum is cheaper. Our use case (200 USD) is ~100 times above: **quorum**.
+**Tipping point: 2.12 USD per error.** `0.000399 + E/20 = 0.001558 + 1/20 × 2.10`. It is 2.10 USD (one hand answer) plus 0.02 USD (the calls). Below 2.12 USD, the single model is cheaper. Above, the quorum is cheaper. Our use case (154 USD) is ~73 times above: **quorum**.
 
-**Interval:** 0 wrong of 20 ⇒ 95 % Wilson interval **0 % to 16.1 %**. At 16.1 %, the quorum's errors would cost **32.23 USD/question**. That is still less than the single model at its own upper bound (23.6 % ⇒ 47.23 USD), so the decision holds when both are read the same way. But 20 questions do not prove it. The quorum beats the single model's observed 10.0004 only below **4.95 %** of errors, and showing that would take **74 questions with 0 wrong**.
+**Interval:** 0 wrong of 20 ⇒ 95 % Wilson interval **0 % to 16.1 %**. At 16.1 %, the quorum's errors would cost **24.81 USD/question**. That is still less than the single model at its own upper bound (23.6 % ⇒ 36.37 USD), so the decision holds when both are read the same way. But 20 questions do not prove it. The quorum beats the single model's observed 7.7004 only below **4.93 %** of errors, and showing that would take **75 questions with 0 wrong**.
 
 **What this work does not cover:**
 - 20 questions written for a test bench: not independent, not real traffic;
 - reference values exist only on this bench, so in production only the quorum and the checks remain;
 - the day model lines are replays;
 - the panel was chosen after seeing the results, and two of its members come from the same maker;
-- 200 and 2 USD are assumptions.
+- the 154 and 2.10 rest on assumed times (1 hour for a complaint, 10 minutes to answer by hand) and on an assumed commercial gesture; the business gives them in a company.
 
 <p class="src">Every figure of this slide → its evidence: kit-td1/TD3/Pair C/slide3-sources.md · computed by <code>python "kit-td1/TD3/Pair C/pair_c_analysis.py"</code> · decision: kit-td1/TD3/Pair B/decision.md · analysis: kit-td1/TD3/Pair C/analysis.md</p>
