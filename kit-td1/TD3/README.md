@@ -1,8 +1,18 @@
 # TD 3 - Cost and choice of a configuration
 
+**Class:** DIA 3 · **Sub-group:** DIA3-3 · **Session:** 11 December 2026
+
 Session of 11 December 2026. The files that the assignment places in `td3/` are in this folder,
 `kit-td1/TD3/`, next to `TD1/` and `TD2/`. No model is called: everything is computed from the stored traces of
 TD 1, our TD 2 vote and routing rule, and the data of the day.
+
+## Contributions
+
+| Pair | Members | Step | Files |
+|---|---|---|---|
+| A | Edgar Merceron, Sacha Sommier | Step 1: calls, tokens, coverage and cost of each configuration | [Pair_A/](Pair_A/) |
+| B | Baptiste Wehry, Timothée Barselo | Step 2: outcomes of each configuration, decision for the use case, three slides | `decision.md`, slides |
+| C | Leo Garcia (Inès), Maxence Milleker, Nils Demougeot | Step 3: tipping point, uncertainty and limits | `analysis.md` |
 
 ## Rebuild the table
 
