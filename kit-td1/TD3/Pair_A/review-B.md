@@ -3,6 +3,14 @@
 **Reviewers:** Edgar Merceron, Sacha Sommier (Pair A)
 **Reviewed work (Pair B):** [decision.md](../Pair%20B/decision.md), commit `b145a87` (11 December 2026)
 
+> **Figures at the costs of that commit.** This review recomputes the decision with the business costs of
+> `b145a87`: **200 USD** per wrong figure shown to a customer and **2 USD** per question answered by hand. The
+> decision later built those costs from our own shop and the French minimum wage (commit `761eed1`): **154**
+> and **2.10 USD**. The totals recomputed below are therefore the totals of `b145a87`, and the findings of
+> this review do not depend on the level of the two costs: they concern the check on 0, the panel and the
+> table, not the price of an error. At 154 and 2.10 the recommended quorum costs 0.1066 USD per question
+> instead of 0.1016.
+
 ## What we recomputed
 
 **The decision: configuration 8 against configuration 2, for a figure shown to a customer** (200 USD per

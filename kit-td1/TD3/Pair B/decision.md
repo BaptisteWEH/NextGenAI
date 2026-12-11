@@ -84,6 +84,7 @@ total = cost of calls per question + (wrong / 20) x 154 + (no answer / 20) x 2.1
 | 4. TD 2 quorum | N/A | 0 | 5/20 x 2.10 = 0.525 | **N/A** (at least 0.525) |
 | 5. quorum of the day | N/A | 0 | 1/20 x 2.10 = 0.105 | **N/A** (at least 0.105) |
 | 6. TD 2 routing rule, first route | 0.000358 | 0 | 0 | 0.0004, **incomplete** (see below) |
+| 7. 3 of 5: the five TD 1 models | N/A | 1/20 x 154 = 7.70 | 4/20 x 2.10 = 0.42 | **N/A** (at least 8.12) |
 | 8. 2 of 3: 120B, 20B, qwen | 0.001558 | 0 | 1/20 x 2.10 = 0.105 | **0.1066** |
 
 N/A: no dated paid price exists for north-mini-code or for the day model, so the call cost is not
@@ -102,7 +103,9 @@ configurations comes almost entirely from the cost of errors.
 
 ## 4. Recommendation
 
-**Configuration 8: 2-of-3 quorum of gpt-oss-120b, gpt-oss-20b and qwen3.8-27b.**
+**We recommend configuration 8: the 2-of-3 quorum of gpt-oss-120b, gpt-oss-20b and qwen3.8-27b.** It has
+the lowest total cost per question of the configurations whose cost is complete (0.1066 USD), and it carries
+the two checks below, which a figure shown to a customer requires.
 
 - **Its check:** a value is shown to the customer only if at least 2 of the 3 models return it. When the
   vote abstains (1 of 20 here, C11), **no figure is shown**: the question goes to a person, who answers by
@@ -127,6 +130,8 @@ configurations comes almost entirely from the cost of errors.
 - **Line 5 (quorum of the day):** same outcomes as line 8 (0 wrong, 1 no answer), but its call cost is
   N/A because the day model has no paid price. We cannot prove what it costs.
 - **Line 4 (TD 2 quorum):** 0 wrong, but 5 no answers of 20 (0.525 USD per question), and call cost N/A.
+- **Line 7 (3 of 5):** 1 wrong and 4 no answers, at least 8.12 USD per question, and its call cost is N/A
+  because north-mini-code and dots-3-note have no dated price. A larger quorum is not cheaper here.
 
 **Tipping point, for information (Pair C computes it in `analysis.md`):** between line 2 (120B alone)
 and line 8, the totals are equal when `0.000399 + E/20 = 0.001558 + 0.105`, so **E = 2.12 USD per error**.

@@ -16,82 +16,331 @@ blockquote{margin:12px 0;padding:8px 16px;border-left:3px solid var(--line)}.toc
 @media(max-width:700px){body{font-size:16px}main{margin:10px 6px;padding:20px 15px}h1{font-size:1.6rem}.toc ul{columns:1}.bar{padding:3px 10px}#header-content{padding:0 10px 10px}}
 @media print{header,.toc,.self-check-help,footer{display:none}body{background:white;font-size:10pt;line-height:1.35}main{padding:0;margin:0;border-radius:0;max-width:none}h1{font-size:20pt}h2{font-size:14pt;break-after:avoid;margin-top:18pt}h3{font-size:12pt;break-after:avoid}thead{display:table-header-group;break-after:avoid}p,li,tr,.check{break-inside:avoid}.tableau{overflow:visible}table{font-size:8.3pt}th,td{padding:5pt}pre{white-space:pre-wrap;overflow:visible}a{color:inherit;text-decoration:none}.notice{border:1pt solid #aaa;background:#fff}.unit{break-inside:auto}.check input{display:none}footer{font-size:8pt;padding:12pt 0}section.slide{break-before:page}.slide:first-of-type{break-before:auto}@page{size:A4;margin:17mm;@bottom-right{content:counter(page);font-size:8pt;color:#526477}}}
 
+.llm-note{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media print{.llm-note{display:none!important}}
+
 a.download{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:#165c79;color:#fff;border-radius:5px;font-weight:700;text-decoration:none}
-</style></head>
-<body><header><div class="bar"><span class="brand">ESILV · Trustworthy Generative AI · 2026-10-14-students-1</span><button id="header-toggle" aria-expanded="true" aria-controls="header-content">Collapse header</button></div><div id="header-content"><nav aria-label="Resource navigation"><a href="../../../index.html">Home</a><a href="../../before-td1-en.html">Before TD 1</a><a href="../../start-here-en.html">Resources</a><a href="../../assessment-en.html">Assessment</a><a href="../../submission-en.html">Hand-in</a><a href="../../resource-index-en.html">Files</a></nav></div></header>
-<main><h1 id="section-1">TD 3 - Quantifying and deciding</h1><aside class="notice"><p><strong>Beta · 2026-10-14-students-1, 14 October 2026</strong></p><p>Beta: this resource may still change before its session. The site is updated in place; the pack version above identifies what you read.</p></aside><details class="toc"><summary>Contents (9 sections)</summary><ul><li><a href="#section-2">What you can do by the end of the session</a></li><li><a href="#section-3">Material provided</a></li><li><a href="#section-4">Schedule</a></li><li><a href="#section-5">Step 1 - The configuration table (13:30 to 14:30)</a></li><li><a href="#section-6">Step 2 - The decision and the three slides (14:30 to 15:15)</a></li><li><a href="#section-7">Step 3 - The oral presentation (15:30 to 17:30)</a></li><li><a href="#section-8">What is expected (the evaluated artefacts)</a></li><li><a href="#section-9">Hand-in and session report</a></li><li><a href="#section-10">What is valued</a></li></ul></details>
-<blockquote><p>Beta. Pack 2026-10-14-students-1. Set your machine up with <a href="../../before-td1-en.html">Before TD 1</a>.</p></blockquote>
-<p><strong>Module: Trustworthy generative AI. Session 3 (11 December), 13:30 to 18:00.</strong></p>
-<p>You have traces on five models, a vote that abstains without a majority, a wrong consensus that has been explained and a routing rule. This session puts a cost on each configuration, chooses the one that a named use case justifies, and defends it in the oral presentation. At 18:00, your cost table is handed in, your three slides are presented and your repository is checked.</p>
-<h2 id="section-2">What you can do by the end of the session</h2>
-<ul>
-<li>Compute the API-equivalent cost of a configuration from the tokens in your traces and the dated price of a paid route, keeping the real spend separate.</li>
-<li>Build the configuration table: calls, tokens, equivalent cost, real spend, correct answers, abstentions, errors.</li>
-<li>Choose the configuration for a named use case from what an error costs in it, and write it up in three slides.</li>
-<li>Defend the decision before a panel from the traces.</li>
-</ul>
-<h2 id="section-3">Material provided</h2>
-<ul>
-<li>Your traces from TD 1 and 2, the table of the twenty vote decisions, your routing rule and the simulator outputs.</li>
-<li><a href="methode-cout-en.html">methode-cout-en</a>: the guided method, the dated prices of the paid routes of the kit models, the configuration table to fill in.</li>
-<li><a href="../portefeuille-modeles-en.html">portefeuille-modeles-en</a> and its CSV: price per million tokens and access routes of the sixty pairs.</li>
-<li>The assessment sheet, on your table since TD 1: nine outcomes, three per session, each marked 0, 1 or 2.</li>
-</ul>
-<h2 id="section-4">Schedule</h2>
+</style><link rel="alternate" type="text/plain" title="Site map for AI assistants" href="../../llms.txt"><link rel="alternate" type="text/markdown" title="Full student content in one file" href="../../llms-full.md"></head>
+<body><header><div class="bar"><span class="brand">ESILV · Trustworthy Generative AI · 2026-12-11-students-8</span><button id="header-toggle" aria-expanded="true" aria-controls="header-content">Collapse header</button></div><div id="header-content"><nav aria-label="Resource navigation"><a href="../../index.html">Home</a><a href="../before-td1-en.html">Before TD 1</a><a href="../start-here-en.html">Resources</a><a href="../assessment-en.html">Assessment</a><a href="../submission-en.html">Hand-in</a><a href="../reference-values-td1-en.html">TD 1 reference values</a><a href="../resource-index-en.html">Files</a></nav></div></header>
+<main><p class="llm-note" aria-hidden="true">Machine-readable versions of this site: site map with full URLs and direct section links, https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/llms.txt; full student content in one file, https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/llms-full.md.</p><h1 id="section-1">TD 3 - Quantifying and deciding</h1><aside class="notice final"><p><strong>Final · 2026-12-11-students-8, 07/12/2026</strong></p><p>Final version for this session.</p></aside><details class="toc"><summary>Contents (16 sections)</summary><ul><li><a href="#section-2">What changes in this session</a></li><li><a href="#section-3">What you can do by the end of the session</a></li><li><a href="#section-4">Material</a></li><li><a href="#section-5">Schedule</a></li><li><a href="#section-6">Working as an autonomous team</a></li><li><a href="#section-7">Step 1 - The configuration table on the data of the day (pair A)</a></li><li><a href="#section-8">Step 2 - The outcomes and the decision (pair B)</a></li><li><a href="#section-9">Step 3 - The analysis (pair C)</a></li><li><a href="#section-13">Step 4 - The cross-review and the commit of 15:30</a></li><li><a href="#section-14">Step 5 - The modified case of the day</a></li><li><a href="#section-15">Step 6 - Each figure linked to its evidence</a></li><li><a href="#section-16">The oral, between 15:30 and 17:15</a></li><li><a href="#section-17">How TD 3 is marked</a></li><li><a href="#section-18">The final quiz, 17:30 to 18:00</a></li><li><a href="#section-19">Hand-in and session report</a></li><li><a href="#section-20">What is valued</a></li></ul></details>
+<blockquote><p>Final. Pack 2026-12-11-students-8. Set your machine up with <a href="../before-td1-en.html">Before TD 1</a>.</p></blockquote>
+<p><strong>Module: Trustworthy generative AI. Session 3 (Friday 11/12/2026), 13:30 to 18:00.</strong></p>
+<p>You have traces on five models, a vote that abstains without a majority, a wrong consensus that you explained and a routing rule. This session puts a cost on each configuration and chooses the one that a named use case justifies, figure by figure from the traces. No new batch of network calls is needed.</p>
+<p>At 13:30 you receive the <strong>data of the day</strong>: new dated prices for two paid routes, and the traces of one more model on the twenty questions. Your configuration table is computed on these data. A table prepared before the session, with the prices of 05/10/2026, is wrong.</p>
+<p>At the same time you receive the <strong>modified case of the day</strong>: one fact of the situation changes. You build your table and your decision again with this fact, and you explain the difference.</p>
+<h2 id="section-2">What changes in this session</h2>
+<p>TD 3 is marked out of 20, in points, on your repository, after the session. A hand-in that is complete and exact gives at most 10 points. The other 10 points are won by the modified case of the day, by the link between each figure and its evidence, and by the analysis.</p>
 <div class="tableau"><table>
 <thead>
-<tr><th>Time</th><th>Step</th><th>Expected output</th></tr>
+<tr><th>Your repository shows</th><th>Mark</th></tr>
 </thead>
 <tbody>
-<tr><td>13:30 to 14:30</td><td><strong>Step 1</strong>: the configuration table and their costs</td><td>configuration table</td></tr>
-<tr><td>14:30 to 15:15</td><td><strong>Step 2</strong>: the configuration for a named use case, the three slides</td><td>slides</td></tr>
-<tr><td>15:15 to 15:30</td><td>Break</td><td></td></tr>
-<tr><td>15:30 to 17:30</td><td><strong>Step 3</strong>: oral presentations, 20 minutes per sub-group (proposal, school approval pending)</td><td>oral presentation marks</td></tr>
-<tr><td>17:30 to 18:00</td><td>Final marking; GitHub repository and video checked</td><td>grid filled in</td></tr>
+<tr><td>C1 only: an exact configuration table on the data of the day, a decision that follows from your figures, three slides and a complete repository</td><td>10</td></tr>
+<tr><td>C1 and C2: in addition, the modified case of the day is treated (new table, new decision, difference explained), and each figure of your third slide is linked to its trace line or to its calculation</td><td>16</td></tr>
+<tr><td>C1, C2 and C3: in addition, a tipping point is computed, the uncertainty of your twenty questions is quantified and the limits are written</td><td>20</td></tr>
 </tbody>
 </table></div>
-<p>If the school places the oral presentation in the week of 14 December, step 3 becomes the finalisation of the video and the repository, and final marking follows the oral presentation.</p>
-<h2 id="section-5">Step 1 - The configuration table (13:30 to 14:30)</h2>
-<p>For each configuration, take from your traces:</p>
+<p>Each element is marked with all its points, half of them, or zero, on the evidence that is in the repository. The full scale is in the section "How TD 3 is marked".</p>
+<p>AI assistance is allowed for code and for text. A figure with no trace line and no calculation in the repository does not count. An inaccurate statement sets the element that it concerns to zero.</p>
+<p>Two assessments take place during the session:</p>
 <ul>
-<li>the calls made, retries included; for a quorum, every model queried; for your rule, the model it calls on each question;</li>
-<li>the input and output tokens, reasoning included when the provider counts it in the output;</li>
-<li>the API-equivalent cost: tokens multiplied by the dated price of a paid route of the same model, formula and prices in <a href="methode-cout-en.html">methode-cout-en</a>;</li>
-<li>the real spend: native cost when supplied, otherwise zero only from evidence of the free plan used (source/date); leave the native trace field empty if absent, and write N/A if spend cannot be established;</li>
-<li>the correct answers, the abstentions and the errors on the twenty questions.</li>
+<li><strong>The oral, between 15:30 and 17:15.</strong> Each sub-group spends five to seven minutes at the table of the instructor of its class. It covers the three lectures and the three lab sessions. Every member answers. The sub-group receives the assessment A, B or C, and this assessment acts on the TD 3 mark: A, the mark is unchanged; B, 3 points are removed; C, the mark is capped at 9 out of 20. See the section "The oral".</li>
+<li><strong>The final quiz, 17:30 to 18:00.</strong> Fifty questions in thirty minutes, on the three lectures and the three lab sessions. It replaces the quiz of TD 3. See the section "The final quiz".</li>
 </ul>
-<p>Configurations to quantify: the cheapest single model that is correct on the whole family, the best single model, the 2-of-3 quorum of the panel, the 3-of-5 quorum if your traces allow it, and your routing rule. A replay line keeps the counters of the pilot run; it is not consumption of the day.</p>
-<p><strong>Deliverable of the step</strong>: the configuration table, one line per configuration, API-equivalent cost and real spend in two separate columns, prices dated and sourced.</p>
-<p>If a price for the exact same model or a token measure is missing, mark the configuration total N/A and state the coverage (known calls/total calls). A known subtotal is labelled as such; it is not the cost of the complete configuration. At least three configurations may be costed or explicitly unquantifiable with evidence, as C1 states. A partly unquantifiable configuration needs a stated assumption or further measurement before any complete annual projection.</p>
-<h2 id="section-6">Step 2 - The decision and the three slides (14:30 to 15:15)</h2>
-<p>Name a use case for the assistant: internal dashboard, figure displayed to the customer, amount paid over to a partner, or another case written down. Write what an error costs in it. Choose the configuration whose cost per question is justified by that error cost and by the frequency of errors read in your traces. A frequency over twenty questions is an observation of the exercise; write it as such. It establishes no general error rate, permanent ranking or error bound guaranteed by quorum.</p>
-<p>The three slides:</p>
-<ol>
-<li><strong>The models compared</strong>: the models x questions table from TD 1, the cause of the failures, the sheet of the five models in the portfolio.</li>
-<li><strong>The quorum and the wrong consensus</strong>: the decisions of the vote, the abstentions, the identified real or synthetic case where consensus was false and what would have detected it.</li>
-<li><strong>The recommended configuration</strong> for the named use case: the cost of an error, the routing rule, the check, the cost per question in two columns, what your work does not cover.</li>
-</ol>
-<p><strong>Deliverable of the step</strong>: the three slides and the completed GitHub repository.</p>
-<h2 id="section-7">Step 3 - The oral presentation (15:30 to 17:30)</h2>
-<p>Twenty minutes per sub-group (proposal, school approval pending), in parallel in the room. Each member presents one part: reference and traces, vote, wrong consensus, rule, costs, decision, repository and video. The panel's questions refer back to the traces: where this figure comes from, which line shows it.</p>
-<p>The sub-group's GitHub repository contains: <code>reference-td1.csv</code>, the trace tables, <code>skeleton-multi-llm-en.py</code> with the vote, the wrong consensus commented, the routing rule and the simulator outputs, the configuration table, the three slides, the prompts as they are and the demonstration video (one call, the verdict, the vote).</p>
-<h2 id="section-8">What is expected (the evaluated artefacts)</h2>
-<ol>
-<li>The configuration table with their costs, prices dated and sourced.</li>
-<li>The named use case, the cost of an error, the chosen configuration.</li>
-<li>The three slides.</li>
-<li>The complete GitHub repository and the demonstration video.</li>
-</ol>
-<h2 id="section-9">Hand-in and session report</h2>
-<p>At the end of TD 3, add <code>reports/td3.md</code> to your sub-group's public Git repository, shared from TD 1 to TD 3. Describe the work attempted and completed, successes and failures with links to the results and traces, observed causes and hypotheses, limitations, each member's contribution and next steps. Identify replayed or synthetic examples explicitly.</p>
-<p>Commit the report with the code, prompts and evidence. Update your entry in the same Moodle hand-in area with the full repository URL, the session's full commit hash and a link to the report at that commit. Retain earlier TD entries and reports. Check that the repository opens without signing in. Follow the hand-in dates announced in Moodle.</p>
-<h2 id="section-10">What is valued</h2>
+<h2 id="section-3">What you can do by the end of the session</h2>
 <ul>
-<li><strong>Two cost columns that do not mix</strong>: real spend and API equivalent, each with its source.</li>
-<li><strong>A decision derived from the cost of the error</strong>, not from the most powerful model available.</li>
-<li><strong>Written limitations</strong>: what the twenty questions do not cover, what the simulator assumes.</li>
-<li><strong>An oral presentation that refers back to the traces</strong> for every figure put forward.</li>
-</ul></main><footer>Didier Parisot · ESILV · Pack 2026-10-14-students-1.</footer><script>
+<li>Compute the API-equivalent cost of a call and of a configuration from the tokens of your traces and a dated price, and keep the real spend in a separate column.</li>
+<li>Build a configuration table on new data in less than two hours: calls, tokens, coverage, two cost columns, right answers, wrong answers, questions with no answer.</li>
+<li>Choose the configuration of a named use case from the cost of an error, the cost of an abstention and the frequencies read in your table.</li>
+<li>Build the table and the decision again when one fact changes, and say what changes.</li>
+<li>Compute the tipping point of a decision, give the 95 % interval of a frequency measured on twenty questions, and write the limits of your work.</li>
+</ul>
+<h2 id="section-4">Material</h2>
+<ul>
+<li>Your outputs of TD 1 and TD 2, in your repository: <code>traces-td1.csv</code>, <code>reference-td1.csv</code>, your <code>vote_k_sur_n</code>, the table of the twenty decisions of the vote, your routing rule.</li>
+<li>The data of the day, online at 13:30: <code>day-prices.csv</code> (the dated prices of the paid routes, two of them updated) and <code>traces-day-model.csv</code> with its <code>.jsonl</code> copy (twenty trace lines of one more model, in the format of your trace table).</li>
+<li>The modified case of the day, online at 13:30 with the data of the day: <code>modified-case-en.md</code>.</li>
+<li>The kit: <a href="methode-cout-en.html">methode-cout-en</a> (the method; its prices of 05/10/2026 are replaced by the prices of the day) and <a href="portefeuille-modeles-en.html">portefeuille-modeles-en</a>.</li>
+<li>Lecture 3 (<code>cm3-en.html</code>): slides 23 to 25 for the two cost columns, one call and the coverage; slides 28 and 29 for the configuration table; slides 30 to 32 for the total cost per question; slides 33 to 35 for the tipping point and the uncertainty.</li>
+<li>The Assessment page of the course site, for the marking scale.</li>
+</ul>
+<p>The four files of the day are at this address from 13:30: <a href="https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/students/td3-day/index.html">https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/students/td3-day/index.html</a>.</p>
+<h2 id="section-5">Schedule</h2>
+<div class="tableau"><table>
+<thead>
+<tr><th>Time</th><th>What happens</th><th>Output</th></tr>
+</thead>
+<tbody>
+<tr><td>13:30 to 13:45</td><td>The data of the day and the modified case of the day are online. Roles of the three pairs</td><td>files of the day copied into <code>td3/</code>, pairs A, B and C</td></tr>
+<tr><td>13:45 to 14:45</td><td><strong>Steps 1, 2 and 3 in parallel</strong>: pair A the costs, pair B the outcomes and the decision, pair C the analysis</td><td>first version of the table, of the decision and of the analysis</td></tr>
+<tr><td>14:45 to 15:15</td><td>Assembly, three slides, <strong>cross-review between pairs</strong>, fixes</td><td>review files, corrected table</td></tr>
+<tr><td>15:15 to 15:30</td><td>Break. The commit of your work is pushed at 15:30 at the latest</td><td>commit hash</td></tr>
+<tr><td>15:30 to 16:30</td><td><strong>Step 5</strong>: the modified case of the day</td><td><code>td3/modified-case.md</code> and its table</td></tr>
+<tr><td>16:30 to 17:15</td><td><strong>Step 6</strong>: each figure of the third slide linked to its evidence; check of the repository from a fresh clone</td><td><code>td3/slide3-sources.md</code></td></tr>
+<tr><td>Between 15:30 and 17:15, once per sub-group</td><td><strong>The oral</strong>: five to seven minutes at the table of the instructor of your class; every member answers</td><td>assessment A, B or C</td></tr>
+<tr><td>17:15 to 17:30</td><td>Last commit of the session, pushed before 17:30. Phones go into the bags, and the bags are put aside</td><td>commit hash</td></tr>
+<tr><td>17:30 to 18:00</td><td><strong>Final quiz</strong>, individual, on Moodle, in the room: fifty questions on the three sessions</td><td>quiz mark</td></tr>
+</tbody>
+</table></div>
+<p>Your repository is marked after the deadline, at the commit that you record in Moodle by 23:59 Paris time on Sunday 13/12/2026. You start the session report <code>reports/td3.md</code> during the session and you finish it before this deadline. The oral then acts on the mark of the repository.</p>
+<h2 id="section-6">Working as an autonomous team</h2>
+<ol>
+<li><strong>Three pairs in parallel (13:45 to 14:45)</strong>. The sub-group splits into three pairs, or into groups of three beyond six members. Each pair owns one step:</li>
+<li><strong>Pair A (Step 1)</strong>: the calls, the tokens, the coverage and the two cost columns of each configuration, at the prices of the day.</li>
+<li><strong>Pair B (Step 2)</strong>: the right answers, the wrong answers and the questions with no answer of each configuration, with the day model added to your trace table; then the decision for the named use case.</li>
+<li><strong>Pair C (Step 3)</strong>: the tipping point, the uncertainty and the limits. Pair C writes its formulas first, then puts in the figures of pairs A and B.</li>
+<li><strong>Cross-review (14:45 to 15:15)</strong>. Pair A recomputes one decision of pair B, pair B recomputes the tipping point of pair C, pair C recomputes one cost line of pair A. Each review leaves a file in the repository: who reviewed, what was recomputed, what was found, what was fixed. Push one commit before the review and one after it, as in TD 2.</li>
+<li><strong>After the break (15:30 to 17:15)</strong>. Pair A builds the table again in the modified case of the day. Pair B makes the decision again and explains the difference. Pair C links each figure of the third slide to its trace line or to its calculation. The sub-group then checks the repository from a fresh clone. When the instructor calls your sub-group for the oral, all the members go to the instructor's table; the work starts again after the oral.</li>
+<li><strong>The end of the session (17:15 to 17:30)</strong>. The sub-group pushes the last commit of the session before 17:30, with <code>reports/td3.md</code> as it is at that moment. You finish the report after the session, before the deadline of Sunday.</li>
+<li><strong>Before calling an instructor</strong>. Instructors do not debug code line by line and do not validate an answer in advance. Call an instructor for a blocker of infrastructure, after your sub-group has checked the method in <a href="methode-cout-en.html">methode-cout-en</a>, the slide of Lecture 3 and the result on a second member's machine. Between 15:30 and 17:15, the instructor holds the orals, one sub-group at a time: ask your question between two orals.</li>
+</ol>
+<h2 id="section-7">Step 1 - The configuration table on the data of the day (pair A)</h2>
+<p>A configuration is one way to answer the twenty questions: one model alone, a quorum of several models, or your routing rule. The table has one line per configuration.</p>
+<p><strong>The lines.</strong> At least these six configurations:</p>
+<div class="tableau"><table>
+<thead>
+<tr><th>Line</th><th>Configuration</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><code>openai/gpt-oss-20b</code> alone</td></tr>
+<tr><td>2</td><td><code>openai/gpt-oss-120b</code> alone</td></tr>
+<tr><td>3</td><td>the day model alone</td></tr>
+<tr><td>4</td><td>the 2-of-3 quorum of TD 2: <code>openai/gpt-oss-120b</code>, <code>cohere/north-mini-code:free</code>, <code>qwen/qwen3.8-27b</code></td></tr>
+<tr><td>5</td><td>the 2-of-3 quorum of the day: <code>openai/gpt-oss-120b</code>, <code>openai/gpt-oss-20b</code>, the day model</td></tr>
+<tr><td>6</td><td>your routing rule of TD 2</td></tr>
+</tbody>
+</table></div>
+<p>If your sub-group replaced a model in TD 1, use your replacement and write it under the table. You can add the 3-of-5 quorum of your five models.</p>
+<p><strong>The columns.</strong> Start from the template <code>configuration-comparison-en.csv</code> of the course site. For each configuration:</p>
+<div class="tableau"><table>
+<thead>
+<tr><th>Column</th><th>What you write</th></tr>
+</thead>
+<tbody>
+<tr><td><code>configuration</code>, <code>panel</code>, <code>threshold</code></td><td>the name, the models called, k of n for a quorum</td></tr>
+<tr><td><code>nature</code></td><td><code>real</code> for your lines, <code>replay</code> for the lines of the day model, <code>real + replay</code> when a configuration mixes them</td></tr>
+<tr><td><code>attempts</code></td><td>every call: each retry, each member of a quorum, the model your rule calls on each question</td></tr>
+<tr><td><code>access_failures</code></td><td>the calls refused before any answer (HTTP 429, 401, 404, network error): they have no token counter</td></tr>
+<tr><td><code>known_usage_attempts</code></td><td>the calls that returned an answer, with their token counters</td></tr>
+<tr><td><code>costed_attempts</code></td><td>among them, the calls that you can cost: a paid route of the exact same model has a dated price</td></tr>
+<tr><td><code>input_tokens</code>, <code>output_tokens</code></td><td>the sums over the calls that returned an answer</td></tr>
+<tr><td><code>api_equivalent_usd_ex_tax</code></td><td>the total, or N/A when one call cannot be costed</td></tr>
+<tr><td><code>known_subtotal_usd_ex_tax</code></td><td>when the total is N/A: the sum of the calls that you can cost</td></tr>
+<tr><td><code>api_equivalent_per_question_usd_ex_tax</code></td><td>the total divided by the twenty questions asked, or N/A</td></tr>
+<tr><td><code>actual_spend_usd_ex_tax</code>, <code>actual_spend_evidence</code></td><td>the real spend and its proof</td></tr>
+<tr><td><code>correct</code>, <code>incorrect</code>, <code>abstentions</code></td><td>right answers, wrong answers, questions with no answer: their sum is 20</td></tr>
+<tr><td><code>price_date</code>, <code>price_source</code></td><td>the date and the source of each price used</td></tr>
+<tr><td><code>trace_file</code>, <code>limitations</code></td><td>the trace files read, and what the line does not cover</td></tr>
+</tbody>
+</table></div>
+<p><strong>The rules of the computation</strong> (Lecture 3, slides 23 to 29):</p>
+<ul>
+<li>One call: <code>(input tokens x input price + output tokens x output price) / 1,000,000</code>, prices in USD per million tokens. Count the output tokens once: on the Groq routes of the kit, the reasoning tokens are already inside <code>tokens_completion</code>.</li>
+<li>A call that received an answer is paid, even when the answer is wrong or cannot be executed.</li>
+<li>A call refused before any answer stays counted in <code>attempts</code> and costs 0. Its HTTP status is the proof. A network error with no status and no token counter has a cost of N/A.</li>
+<li>N/A means "not available": a price or a token counter is missing. Never write 0 in its place: zero is a measurement. Do not borrow the price of a model with a similar name.</li>
+<li>Coverage is <code>costed_attempts</code> over <code>known_usage_attempts</code>. Write it on every line. A known subtotal is not the cost of the configuration and is not projected over a year.</li>
+<li>Real spend is a separate column. Use the native cost when the provider gives it (<code>cost_native</code>). When the field is empty, write 0 only with the proof of the free plan used, its source and its date. Otherwise write N/A. The two cost columns are never added.</li>
+<li>A replay line keeps the counters of the run that produced it. It is not a consumption of the day.</li>
+<li>Divide by the questions asked, twenty, not by the answers returned.</li>
+</ul>
+<p>Compute one call by hand on one line of your traces, at the prices of the day, and write this calculation in <code>td3/README.md</code>: the question, the model, the input and output tokens, the two prices, the result. The marker does this calculation again from the trace line.</p>
+<p><strong>Deliverable of the step</strong>: the configuration table, the price lines with their date and source, and the file that computes the table.</p>
+<h2 id="section-8">Step 2 - The outcomes and the decision (pair B)</h2>
+<p><strong>The outcomes.</strong> For one model alone: a right answer is a value equal to your reference, a wrong answer is another value, and a question has no answer when the model returned no value. For a quorum: run your <code>vote_k_sur_n</code> on the panel; the question is right or wrong when a value reaches k votes, and it has no answer when the vote abstains. The member with no value stays in n and does not vote. For line 5, add the twenty lines of the day model to your trace table: the vote does not read the reference.</p>
+<p><strong>The decision.</strong> Name one use case for the assistant: internal dashboard, figure shown to the customer, amount paid to a partner, or another case that you write down. Then:</p>
+<ol>
+<li>Write what an error costs in this use case, and what an abstention costs: a person answers by hand, or the answer comes late. In a company, the business gives these two costs. Write where yours come from.</li>
+<li>Compute the total cost per question of at least three configurations:</li>
+</ol>
+<p>``<code> total cost per question = cost of the calls per question + (wrong answers / 20) x cost of an error + (questions with no answer / 20) x cost of an abstention </code>``</p>
+<p>For a configuration whose cost of calls is N/A, write the part of the errors and of the abstentions, and say that the total is N/A.</p>
+<ol>
+<li>Recommend one configuration and name its check. A figure shown to a customer or an amount paid needs a quorum or a deterministic check, for the fallback model too. One model with no check is acceptable only for a low-stakes use and when this model is right on the twenty questions of the family in your traces.</li>
+<li>Write each frequency as "x of 20". It is an observation of this batch of twenty questions.</li>
+</ol>
+<p><strong>The three slides.</strong></p>
+<ol>
+<li><strong>The models compared</strong>: the models x questions table of TD 1 with the day model added, the cause of the failures, the dated price of each paid route.</li>
+<li><strong>The quorum and the wrong consensus</strong>: the decisions of the vote with and without the day model, the abstentions, the case where the consensus was wrong and what would have detected it.</li>
+<li><strong>The recommended configuration</strong> for the named use case: the cost of an error, the configuration and its check, the cost per question in two columns, the tipping point, the interval, what your work does not cover.</li>
+</ol>
+<p><strong>Deliverable of the step</strong>: <code>td3/decision.md</code> and the three slides.</p>
+<h2 id="section-9">Step 3 - The analysis (pair C)</h2>
+<h3 id="section-10">The tipping point</h3>
+<p>The tipping point is the value of one number for which two configurations have the same total cost per question. On one side you choose the first configuration, on the other side the second. The number that moves can be the cost of an error, the frequency of wrong answers, or the price of the calls. The other numbers stay fixed.</p>
+<p>Method: write that the two total costs are equal, then solve for the number that moves.</p>
+<p><strong>Example of an expected answer</strong>, with the figures of Lecture 3, slide 33 (the 640 questions of the cohort, prices of 05/10/2026):</p>
+<blockquote><p>Configurations: A is <code>openai/gpt-oss-120b</code> alone, B is the 2-of-3 quorum of</p><p><code>gpt-oss-120b</code>, <code>gpt-oss-20b</code> and <code>qwen3.8-27b</code>. The number that moves is the</p><p>cost of an error, E. An abstention costs 2 USD.</p><p>Per question, B costs 0.001395 - 0.000245 = 0.00115 USD more in calls. B</p><p>avoids 13 wrong answers out of 640. B adds 15 questions with no answer out of</p><p>640.</p><p>Equal total costs: 13 / 640 x E = 0.00115 + 15 / 640 x 2, so E = 2.36 USD.</p><p>Under 2.36 USD per error, one model alone is cheaper. Above, the quorum is</p><p>cheaper. Our use case is a figure shown to the customer, at 200 USD per error:</p><p>it is far above the tipping point, so we recommend the quorum.</p></blockquote>
+<p>Your tipping point uses your own table: twenty questions, prices of the day. When your two configurations have the same number of wrong answers, the cost of an error cannot change the decision: choose another number that moves, and say why.</p>
+<h3 id="section-11">The uncertainty</h3>
+<p>A frequency measured on twenty questions is not the true rate. Give the 95 % interval of the frequency that your decision uses:</p>
+<div class="tableau"><table>
+<thead>
+<tr><th>Wrong answers out of 20</th><th>Observed rate</th><th>95 % interval</th></tr>
+</thead>
+<tbody>
+<tr><td>0</td><td>0 %</td><td>0 % to 16.1 %</td></tr>
+<tr><td>1</td><td>5 %</td><td>0.9 % to 23.6 %</td></tr>
+<tr><td>2</td><td>10 %</td><td>2.8 % to 30.1 %</td></tr>
+<tr><td>3</td><td>15 %</td><td>5.2 % to 36.0 %</td></tr>
+</tbody>
+</table></div>
+<p>For another count, compute the Wilson interval, with p the observed rate, n = 20 and z = 1.96:</p>
+<pre><code>centre     = (p + z*z / (2*n)) / (1 + z*z / n)
+half-width = z * sqrt(p*(1-p)/n + z*z / (4*n*n)) / (1 + z*z / n)
+interval   = centre - half-width  to  centre + half-width</code></pre>
+<p>Quick rule for zero wrong answers out of n questions: the true rate can reach about 3 / n.</p>
+<p>Then read your decision again at the upper bound of the interval: compute the cost of the errors per question with this rate, and say if your recommendation holds.</p>
+<h3 id="section-12">The limits</h3>
+<p>Write what your work does not cover. At least: the twenty questions are not independent and are not drawn from real traffic; the reference values exist only on this test bench; the lines of the day model are replayed; twenty questions give no general error rate, no permanent ranking of the models and no error bound guaranteed by a quorum.</p>
+<p><strong>Deliverable of the step</strong>: <code>td3/analysis.md</code>, and its figures on the third slide.</p>
+<h2 id="section-13">Step 4 - The cross-review and the commit of 15:30</h2>
+<p><strong>What <code>td3/</code> holds at 15:30</strong>:</p>
+<div class="tableau"><table>
+<thead>
+<tr><th>File</th><th>Content</th></tr>
+</thead>
+<tbody>
+<tr><td><code>td3/README.md</code></td><td>where each file is, the command that rebuilds the table from the root of the repository, and the calculation of one call done by hand</td></tr>
+<tr><td><code>td3/day-prices.csv</code>, <code>td3/traces-day-model.csv</code></td><td>the data of the day, as received</td></tr>
+<tr><td>the configuration table and the file that computes it</td><td>Step 1</td></tr>
+<tr><td><code>td3/decision.md</code></td><td>Step 2</td></tr>
+<tr><td><code>td3/analysis.md</code></td><td>Step 3</td></tr>
+<tr><td>the three slides</td><td>Step 2</td></tr>
+<tr><td><code>td3/review-A.md</code>, <code>td3/review-B.md</code>, <code>td3/review-C.md</code></td><td>the cross-review of each pair's work</td></tr>
+</tbody>
+</table></div>
+<p>If your repository has another layout, its <a href="README.html">README</a> says where each of these files is.</p>
+<p>Push this commit before you start the modified case of the day: it keeps your first table and your first decision. Steps 5 and 6 are added in later commits.</p>
+<p><strong>Check before the commit.</strong> These points caused most of the corrections of TD 2:</p>
+<ul>
+<li>[ ] Each review file names the reviewers, what they recomputed, what they found and what was fixed. A checklist with no finding is not a review.</li>
+<li>[ ] The command of <code>td3/README.md</code> rebuilds the table from a fresh clone, from the root of the repository, with the exact file names.</li>
+<li>[ ] Each price has its date and its source. The two updated prices are the prices of the day.</li>
+<li>[ ] On each line of the table, right + wrong + no answer = 20, and the cost per question is divided by 20.</li>
+<li>[ ] Each conclusion is limited to this batch of twenty questions.</li>
+<li>[ ] A use case with a customer or a payment has a quorum or a deterministic check, for the fallback model too.</li>
+<li>[ ] The routing rule of line 6 is the rule of your repository: the written rule and the code give the same model on each question.</li>
+<li>[ ] An abstention is not a detected error, and the threshold k is not the number of votes obtained: your sentences keep them apart.</li>
+</ul>
+<h2 id="section-14">Step 5 - The modified case of the day</h2>
+<p>The modified case of the day is online at 13:30 with the data of the day, in <code>modified-case-en.md</code>: one fact of the situation changes. The fact is the same for all the sub-groups; each sub-group treats it on its own table. No network call is needed: you start again from your traces.</p>
+<p>Write <code>td3/modified-case.md</code>, in three parts:</p>
+<ol>
+<li><strong>The new table.</strong> Recompute the six lines of your table with the modified fact, in a second file, with the same columns. Keep your first table as it is at the commit of 15:30.</li>
+<li><strong>The new decision.</strong> Keep your use case, your cost of an error and your cost of an abstention. Compute the total cost per question of at least three configurations of the new table, recommend one configuration and name its check.</li>
+<li><strong>The difference explained.</strong> For each line of the table: what changes, or why it does not change. Then: does your recommendation change, and how much does the modified fact cost per question for your use case?</li>
+</ol>
+<p><strong>Deliverable of the step</strong>: <code>td3/modified-case.md</code>, the new table and the file that computes it.</p>
+<h2 id="section-15">Step 6 - Each figure linked to its evidence</h2>
+<p>Write <code>td3/slide3-sources.md</code>: one line per figure of your third slide.</p>
+<div class="tableau"><table>
+<thead>
+<tr><th>Column</th><th>What you write</th></tr>
+</thead>
+<tbody>
+<tr><td>the figure</td><td>its name on the slide, its value, its unit</td></tr>
+<tr><td>its evidence</td><td>for a figure read in a trace: the trace file, the question and the model; for a computed figure: the file of the calculation and the command that prints it, from the root of the repository</td></tr>
+<tr><td>its inputs</td><td>for a cost: the trace lines whose tokens it adds, and the price line with its date</td></tr>
+</tbody>
+</table></div>
+<p>A link is a file path of the repository, with the line number or the question identifier when the file is long. Before the commit, a member of another pair follows three links and checks that the value shown is found.</p>
+<p><strong>Deliverable of the step</strong>: <code>td3/slide3-sources.md</code>.</p>
+<h2 id="section-16">The oral, between 15:30 and 17:15</h2>
+<p>Between 15:30 and 17:15, each sub-group goes once to the table of the instructor of its class, when the instructor calls it, for five to seven minutes. It is an assessed discussion, in English, on the three lectures and the three lab sessions: Lecture 1 and TD 1, Lecture 2 and TD 2, Lecture 3 and TD 3.</p>
+<ul>
+<li><strong>Every member answers.</strong> The instructor gives each question to one member; the sub-group completes the answer afterwards. A member who has not answered yet is asked directly.</li>
+<li><strong>Four subjects</strong>: the purpose of the project; the results that you actually observed; who did what, and what was checked; how you monitor the system in production, where no reference value exists for a new question.</li>
+<li><strong>What you bring</strong>: your results table, your traces and your repository, open, as they are at that moment. The discussion uses your work of TD 1, TD 2 and TD 3.</li>
+<li><strong>How you answer</strong>: in your own words, with no AI assistant and no messaging during the discussion. AI assistance stays allowed for the project itself.</li>
+</ul>
+<p>The sub-group receives one collective assessment, A, B or C. The instructor writes down the observations that support it.</p>
+<div class="tableau"><table>
+<thead>
+<tr><th>Assessment</th><th>What the instructor observed</th><th>Effect on the TD 3 mark</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>A</strong></td><td>The sub-group explains the purpose of the project, finds its results and their evidence, describes contributions that were checked and proposes a concrete control in production. The members who are asked directly share this understanding</td><td>The mark is unchanged</td></tr>
+<tr><td><strong>B</strong></td><td>The purpose and the main results are understood. The evidence or the control in production is partial, and a follow-up question leads to a coherent reasoning</td><td>3 points are removed</td></tr>
+<tr><td><strong>C</strong></td><td>After targeted questions and follow-up questions, the sub-group does not explain the purpose of the project or its results, and does not describe checks that it did</td><td>The mark is capped at 9 out of 20</td></tr>
+</tbody>
+</table></div>
+<p>The TD 3 mark is the mark of your repository, with the scale of the next section. The assessment of the oral then acts on this mark. A student who is absent from the oral falls under the absence rule of the session.</p>
+<h2 id="section-17">How TD 3 is marked</h2>
+<p>TD 3 is marked after the session, on your repository, at the commit recorded in Moodle at the deadline. Three rules hold for every element:</p>
+<ul>
+<li>The evidence is in the repository, at this commit: a file, a trace line, a result or a calculation that the marker opens with the path that you give.</li>
+<li>A statement with no link to a trace, a result or a file of the repository is not evidence.</li>
+<li>An inaccurate statement sets the element that it concerns to zero.</li>
+</ul>
+<p><strong>C1, the base: 10 points</strong></p>
+<div class="tableau"><table>
+<thead>
+<tr><th>Element</th><th>The marker checks in the repository</th><th>All the points</th><th>Half</th><th>Zero</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>C1.1</strong> The configuration table is exact on the data of the day (4 points)</td><td>(a) the line of the day model alone is exact: its twenty trace lines are the same for all the sub-groups; (b) the two updated prices are in the table with their date and source, and the calculation of one call written in <code>td3/README.md</code> is found again from the tokens of the trace line that it cites; (c) six configurations at least, each with its calls, its coverage or N/A, two cost columns, a sum of 20 and a cost per question divided by 20</td><td>4: the three checks pass</td><td>2: two checks pass</td><td>0: fewer</td></tr>
+<tr><td><strong>C1.2</strong> The decision follows from the cost of an error and from its frequency, figure by figure (3 points)</td><td>(a) the use case is named, the cost of an error and the cost of an abstention are written with their origin; (b) the total cost per question is computed for three configurations at least, with frequencies written "x of 20" and read in the table; (c) the recommended configuration is the one that your figures designate, or the difference is argued with a figure, and its check is named</td><td>3: the three checks pass</td><td>1.5: two checks pass</td><td>0: fewer</td></tr>
+<tr><td><strong>C1.3</strong> Three slides and a complete repository (3 points)</td><td>(a) the three slides have their content; (b) <code>td3/</code> holds the files of Step 4, <code>reports/td3.md</code> is present, and the command of the README of <code>td3/</code> rebuilds the table from a fresh clone; (c) one review file per pair, with reviewers, recomputed items, findings and fixes, and one commit before and one after the review</td><td>3: the three checks pass</td><td>1.5: two checks pass</td><td>0: fewer</td></tr>
+</tbody>
+</table></div>
+<p><strong>C2, the case of the day and the link between figures and evidence: 6 points</strong></p>
+<div class="tableau"><table>
+<thead>
+<tr><th>Element</th><th>The marker checks in the repository</th><th>All the points</th><th>Half</th><th>Zero</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>C2.1</strong> The modified case of the day is treated (3 points)</td><td>(a) the new table: the six lines are recomputed with the modified fact, and they are exact on your traces; (b) the new decision: the total cost per question of three configurations at least of the new table, the recommended configuration and its check; (c) the difference explained: each line that changes and each line that does not change, with its reason, and what the modified fact costs per question for your use case</td><td>3: the three checks pass</td><td>1.5: two checks pass</td><td>0: fewer</td></tr>
+<tr><td><strong>C2.2</strong> Each figure of the third slide is linked to its trace line or to its calculation (3 points)</td><td>(a) <code>td3/slide3-sources.md</code> has one line per figure of the slide, with its value and the path of its evidence; (b) the marker follows three of these paths: each one leads to the value shown; (c) one cost of the slide goes back to the tokens: its line cites the trace lines and the dated price line that produce it</td><td>3: the three checks pass</td><td>1.5: two checks pass</td><td>0: fewer</td></tr>
+</tbody>
+</table></div>
+<p><strong>C3, the analysis: 4 points</strong></p>
+<div class="tableau"><table>
+<thead>
+<tr><th>Element</th><th>The marker checks in the repository</th><th>All the points</th><th>Half</th><th>Zero</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>C3.1</strong> A tipping point, computed (2 points)</td><td>(a) the two configurations and the number that moves are named, and the equation uses figures of your table; (b) the value is right; (c) one sentence says which configuration applies on each side, and where your use case stands</td><td>2: the three checks pass</td><td>1: two checks pass</td><td>0: fewer</td></tr>
+<tr><td><strong>C3.2</strong> The uncertainty quantified, the limits written (2 points)</td><td>(a) the 95 % interval of the frequency that your decision uses is given and right; (b) the decision is read again at the upper bound, with a figure; (c) three limits at least are written, among them the questions that are neither independent nor drawn from real traffic, and the reference values that exist only on this test bench</td><td>2: the three checks pass</td><td>1: two checks pass</td><td>0: fewer</td></tr>
+</tbody>
+</table></div>
+<p><strong>Sub-group mark for TD 3, out of 20</strong> = C1 + C2 + C3, less the deductions below.</p>
+<p><strong>Conditions.</strong> Three conditions give no point. An established breach removes points:</p>
+<div class="tableau"><table>
+<thead>
+<tr><th>Established breach</th><th>Deduction</th></tr>
+</thead>
+<tbody>
+<tr><td>An active secret is in the repository or in its history: API key, token or password</td><td>2 points</td></tr>
+<tr><td>The repository does not open without signing in at the deadline</td><td>1 point</td></tr>
+<tr><td>The prompts changed and are not kept as you used them</td><td>0.5 point</td></tr>
+</tbody>
+</table></div>
+<p><strong>The effect of the oral.</strong> The assessment of the oral acts on the mark of the repository: A, the mark is unchanged; B, 3 points are removed; C, the mark is capped at 9 out of 20.</p>
+<p><strong>The final mark of the module.</strong> The three TDs are marked out of 20, each one on its repository. Final mark out of 20 = 0.7 x mean of the three TD marks + 0.3 x mean of the three quizzes. The three quizzes are the quiz of TD 1, the quiz of TD 2 and the final quiz of this session.</p>
+<h2 id="section-18">The final quiz, 17:30 to 18:00</h2>
+<p>Individual, on Moodle, in the room, 30 minutes. It is the final quiz of the module: it covers the three lectures and the three lab sessions, and it replaces the quiz of TD 3. Fifty questions are picked at random for each student from a bank of one hundred and fifty: sixteen on session 1, seventeen on session 2 and seventeen on session 3; twenty on the lectures and thirty on the lab sessions.</p>
+<ul>
+<li>The navigation is sequential: one question per page, with no return to a previous question.</li>
+<li>A question with four options has one correct answer. A question with five options has several correct answers: each wrong choice removes points.</li>
+<li>The quiz is marked out of 20. It is the third quiz of the final mark.</li>
+<li>Before the quiz opens, phones are switched off and go into the bags, and the bags are put aside.</li>
+<li>Answer alone, with no message and no AI tool.</li>
+</ul>
+<h2 id="section-19">Hand-in and session report</h2>
+<p>Push the last commit of the session before 17:30. After the session, finish <code>reports/td3.md</code> in your sub-group's public Git repository, shared from TD 1 to TD 3. Describe the work attempted and completed, successes and failures with links to the results and traces, observed causes and hypotheses, limitations, each member's contribution (pairs A, B, C) and next steps. Identify replayed or synthetic examples explicitly.</p>
+<p>Commit the report with the code, the prompts and the evidence. Update your entry in the same Moodle hand-in area with the full repository URL, the full hash of the commit that you hand in and a link to the report at that commit. Retain earlier TD entries and reports. Check that the repository opens without signing in. Hand in by 23:59 Paris time on Sunday 13/12/2026: the commit recorded in Moodle at this deadline is the version that is marked.</p>
+<h2 id="section-20">What is valued</h2>
+<ul>
+<li><strong>A table that follows the data</strong>: new prices and one more model are in the table less than two hours after you receive them.</li>
+<li><strong>Two cost columns that do not mix</strong>: real spend and API equivalent, each with its proof; N/A and coverage where a price is missing.</li>
+<li><strong>A decision derived from the cost of an error</strong>, not from the most powerful model available.</li>
+<li><strong>A decision made again when one fact changes</strong>: the new table, the new decision, the difference explained.</li>
+<li><strong>Figures linked to their evidence</strong>: each figure of the decision leads to a trace line or to a calculation of the repository.</li>
+<li><strong>An analysis that says what the figures do not prove</strong>: a tipping point, an interval, written limits.</li>
+<li><strong>A sub-group in which every member explains the work</strong>: the purpose of the project, the results observed, the checks done and the control in production.</li>
+</ul></main><footer>Didier Parisot · ESILV · Pack 2026-12-11-students-8.</footer><script>
 (()=>{'use strict';const header=document.querySelector('header'),button=document.getElementById('header-toggle');
 const key='esilv-beta-header:'+location.pathname;let saved=null;try{saved=localStorage.getItem(key)}catch(e){}
 function setHeader(collapsed){header.classList.toggle('collapsed',collapsed);button.setAttribute('aria-expanded',String(!collapsed));button.textContent=collapsed?'Expand header':'Collapse header';document.documentElement.style.scrollPaddingTop=(header.offsetHeight+12)+'px';}

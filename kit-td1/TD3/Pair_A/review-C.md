@@ -6,6 +6,12 @@
 [review-C.md](../Pair%20C/review-C.md), and slide 3 of [slides-td3.md](../slides-td3.md), commit `2f7cfa5`
 (11 December 2026)
 
+> **Figures at the costs of that commit.** This review recomputes the analysis with the business costs of
+> `2f7cfa5`: **200 USD** per wrong figure and **2 USD** per question answered by hand, so the tipping point it
+> checks is **2.0232 USD** per error. Pair C then re-ran its analysis at **154 and 2.10 USD** (commit
+> `f5cc200`), which gives **2.1232 USD** per error; the method, the intervals and the findings of this review
+> are unchanged by that change, and Pair C applied them.
+
 ## What we recomputed
 
 **The script runs from a fresh state.** `python "kit-td1/TD3/Pair C/pair_c_analysis.py"`, from the

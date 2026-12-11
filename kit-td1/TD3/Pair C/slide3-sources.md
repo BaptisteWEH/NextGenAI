@@ -62,12 +62,13 @@ line 3 gpt-oss-20b (0.17 / 0.36), line 4 qwen3.8-27b (0.80 / 4.00).
 
 Done by a member of the sub-group who did not write this file: three links opened, the value checked.
 The three links were followed by Pair B during its cross-review
-([review-C.md of Pair B](../Pair%20B/review-C.md), section "Recomputed items"), when the costs were still 200
-and 2. The C11 cells and the HTTP 429 lines do not depend on the costs. The tipping point does: it moved from
-2.0232 to 2.1232 with the new costs, so that link must be checked again.
+([review-C.md of Pair B](../Pair%20B/review-C.md), section "Recomputed items"). They were checked twice: once
+when the business costs were 200 and 2, and again after the costs moved to 154 and 2.10, because the tipping
+point depends on them. The C11 cells and the HTTP 429 lines do not depend on the costs; the tipping point
+does, and it is 2.1232 at the costs of the day.
 
 | Link checked | Same value? | Checked by |
 |---|---|---|
-| `kit-td1/TD3/Pair C/pair-c-results.csv`, line 6 (T5): the tipping point | yes at 2.0232 (costs 200 and 2); **to check again at 2.1232** | Baptiste Wehry, Timothée Barselo (Pair B), 2026-12-11; second check: ________ |
+| `kit-td1/TD3/Pair C/pair-c-results.csv`, line 6 (T5): the tipping point | yes: 2.0232 at the costs 200 and 2, then **2.1232** at the costs 154 and 2.10 | Baptiste Wehry, Timothée Barselo (Pair B), 2026-12-11 (both checks) |
 | Cells `groq:openai/gpt-oss-120b:C11` (768850), `groq:openai/gpt-oss-20b:C11` (322160), `groq:qwen/qwen3.8-27b:C11` (446690): no value with two votes, reference 446690 | yes | Baptiste Wehry, Timothée Barselo (Pair B), 2026-12-11 |
 | `kit-td1/TD3/Pair_A/call-costs.csv`, lines 40, 78, 79, 81, 83, 85, 86: the seven HTTP 429 of the panel | yes | Baptiste Wehry, Timothée Barselo (Pair B), 2026-12-11 |

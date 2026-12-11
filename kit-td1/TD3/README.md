@@ -8,33 +8,54 @@ TD 1, our TD 2 vote and routing rule, and the data of the day.
 
 ## Contributions
 
-| Pair | Members | Step | Files |
+| Pair | Members | Step | Where |
 |---|---|---|---|
-| A | Edgar Merceron, Sacha Sommier | Step 1: calls, tokens, coverage and cost of each configuration | [Pair_A/](Pair_A/) |
-| B | Baptiste Wehry, Timothée Barselo | Step 2: outcomes of each configuration, decision for the use case, three slides | `decision.md`, slides |
-| C | Leo Garcia (Inès), Maxence Milleker, Nils Demougeot | Step 3: tipping point, uncertainty and limits | `analysis.md` |
+| A | Edgar Merceron, Sacha Sommier | Step 1: calls, tokens, coverage and the two cost columns | [Pair_A/](Pair_A/) |
+| B | Baptiste Wehry, Timothée Barselo | Step 2: outcomes and decision, the three slides · Step 5: the modified case | [Pair B/](Pair%20B/), [modified-case.md](modified-case.md) |
+| C | Leo Garcia (Inès), Maxence Milleker, Nils Demougeot | Step 3: tipping point, uncertainty, limits · Step 6: figures and evidence | [Pair C/](Pair%20C/) |
+| all | Step 4: cross-reviews | each pair recomputed one line of another pair | [Pair_A/review-B.md](Pair_A/review-B.md), [Pair_A/review-C.md](Pair_A/review-C.md), [Pair B/review-C.md](Pair%20B/review-C.md), [Pair C/review-C.md](Pair%20C/review-C.md) |
 
-## Rebuild the table
+## Where each deliverable of the assignment is
 
-From the root of the repository (Python standard library and `requests`, no network, no key):
+The assignment names its files at the root of `td3/`; this repository keeps them in three pair folders. The
+table below is the mapping, so that any file named by the assignment is reached in one step.
+
+| The assignment asks for | In this repository |
+|---|---|
+| `td3/README.md` | this file, with the command that rebuilds the table and one call computed by hand |
+| the configuration table and the file that computes it (step 1) | [Pair_A/configuration-table.csv](Pair_A/configuration-table.csv), [Pair_A/build_configuration_table.py](Pair_A/build_configuration_table.py), [Pair_A/call-costs.csv](Pair_A/call-costs.csv) (one line per call), [Pair_A/configurations.json](Pair_A/configurations.json) (panels, thresholds, input files: nothing is hard-coded in the script) |
+| `td3/decision.md` (step 2) | [Pair B/decision.md](Pair%20B/decision.md) |
+| the three slides (step 2) | [slides-td3.md](slides-td3.md) (their text), [slides-td3.pptx](slides-td3.pptx) (English deck), [slides-td3-fr.pptx](slides-td3-fr.pptx) (French deck) |
+| `td3/analysis.md` (step 3) | [Pair C/analysis.md](Pair%20C/analysis.md), computed by [Pair C/pair_c_analysis.py](Pair%20C/pair_c_analysis.py) into [Pair C/pair-c-results.csv](Pair%20C/pair-c-results.csv), one identifier per figure |
+| `td3/review-A.md`, `td3/review-B.md`, `td3/review-C.md` (step 4) | [Pair_A/review-B.md](Pair_A/review-B.md) (A reviews B), [Pair_A/review-C.md](Pair_A/review-C.md) (A reviews C), [Pair B/review-C.md](Pair%20B/review-C.md) (B reviews C), [Pair C/review-C.md](Pair%20C/review-C.md) (C reviews A). Each review names the commit it examined, so a figure quoted there is the figure of that commit |
+| `td3/modified-case.md`, its new table and the file that computes it (step 5) | [modified-case.md](modified-case.md), [modified-case-table.csv](modified-case-table.csv), [Pair B/modified_case_decision.py](Pair%20B/modified_case_decision.py) |
+| `td3/slide3-sources.md` (step 6) | [Pair C/slide3-sources.md](Pair%20C/slide3-sources.md) |
+| the session report | [reports/td3.md](../../reports/td3.md) |
+| the data of the day, as received | [day-prices.csv](day-prices.csv), [traces-day-model.csv](traces-day-model.csv), [traces-day-model.jsonl](traces-day-model.jsonl), [modified-case-en.md](modified-case-en.md) |
+
+## Commands
+
+From the root of the repository, standard library only, no network, no key:
 
 ```bash
+# step 1: the table of the day, at the prices of 2026-12-02
 python kit-td1/TD3/Pair_A/build_configuration_table.py
+
+# step 5: the table of the modified case, with openai/gpt-oss-120b withdrawn (the first table is kept)
+python kit-td1/TD3/Pair_A/build_configuration_table.py --withdrawn openai/gpt-oss-120b \
+    --out kit-td1/TD3/modified-case-table.csv
+python "kit-td1/TD3/Pair B/modified_case_decision.py"
+
+# step 3: the tipping point, the uncertainty and the limits
+python "kit-td1/TD3/Pair C/pair_c_analysis.py"
+
+# step 4: the cross-review of Pair C's tipping point
+python "kit-td1/TD3/Pair B/review_b_tipping_point.py"
 ```
 
-It rewrites `Pair_A/configuration-table.csv` and `Pair_A/call-costs.csv` and prints the summary below.
-
-## Files
-
-The data of the day stay here because the three pairs use them. The work of Pair A is in [Pair_A/](Pair_A/).
-
-| File | Content |
-|---|---|
-| [day-prices.csv](day-prices.csv), [traces-day-model.csv](traces-day-model.csv), [traces-day-model.jsonl](traces-day-model.jsonl), [modified-case-en.md](modified-case-en.md) | Data of the day, as received |
-| [configurations.json](Pair_A/configurations.json) | Configurations compared: panel, threshold, input files. Nothing is hard-coded in the script |
-| [build_configuration_table.py](Pair_A/build_configuration_table.py) | Computes the table. It imports `vote_k_sur_n` and the TD 2 routing rule, it does not copy them |
-| [configuration-table.csv](Pair_A/configuration-table.csv) | **The configuration table** (step 1) |
-| [call-costs.csv](Pair_A/call-costs.csv) | One line per call: tokens, dated price, cost. It links a total to its trace lines |
+The first command rewrites `Pair_A/configuration-table.csv` and `Pair_A/call-costs.csv` byte for byte; the
+second writes the new table and leaves them untouched. Both were run from a fresh clone, with an empty
+`git status` afterwards.
 
 ## Result
 
