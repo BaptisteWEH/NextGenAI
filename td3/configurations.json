@@ -1,0 +1,40 @@
+{
+  "trace_files": ["kit-td1/TD1/traces-td1.csv", "td3/traces-day-model.csv"],
+  "reference_file": "kit-td1/TD1/reference-td1.csv",
+  "price_file": "td3/day-prices.csv",
+  "vote_code": "kit-td1/skeleton-multi-llm-en.py",
+  "routing_code": "kit-td1/TD2/atelier-routage.py",
+  "configurations": [
+    {"name": "1. gpt-oss-20b alone", "type": "single", "panel": ["openai/gpt-oss-20b"],
+     "limitations": "No check on the value."},
+    {"name": "2. gpt-oss-120b alone", "type": "single", "panel": ["openai/gpt-oss-120b"],
+     "limitations": "No check on the value."},
+    {"name": "3. day model alone", "type": "single", "panel": ["inclusionai/ling-3.0-flash-sante:free"],
+     "limitations": "Replayed lines of 2026-09-25, not a consumption of the day. No check on the value."},
+    {"name": "4. TD 2 quorum", "type": "quorum", "k": 2,
+     "panel": ["openai/gpt-oss-120b", "cohere/north-mini-code:free", "qwen/qwen3.8-27b"],
+     "limitations": "Agreement is not proof of correctness."},
+    {"name": "5. quorum of the day", "type": "quorum", "k": 2,
+     "panel": ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "inclusionai/ling-3.0-flash-sante:free"],
+     "limitations": "Two members have the same maker (OpenAI). Day model lines are replayed."},
+    {"name": "6. TD 2 routing rule", "type": "routing",
+     "limitations": "First route only: the calls of the checks the rule requires (quorum, reference) are not counted. The rule was built on these same twenty questions."},
+    {"name": "7. 3-of-5 quorum (optional)", "type": "quorum", "k": 3,
+     "panel": ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "cohere/north-mini-code:free", "qwen/qwen3.8-27b", "dots-studio/dots-3-note-preview:free"],
+     "limitations": "Accepts the wrong value 0 on C02."},
+    {"name": "8. fully priced quorum (optional)", "type": "quorum", "k": 2,
+     "panel": ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"],
+     "limitations": "Two members have the same maker (OpenAI). Panel chosen after seeing the results."}
+  ],
+  "routing_models": {
+    "gpt-oss-20b#groq": "openai/gpt-oss-20b",
+    "gpt-oss-120b#groq": "openai/gpt-oss-120b",
+    "qwen3.8-27b#groq": "qwen/qwen3.8-27b",
+    "north-mini-code#openrouter": "cohere/north-mini-code:free"
+  },
+  "routing_request": {"use": "customer", "can_wait": false, "deadline_minutes": 0, "budget": 0},
+  "free_plan_evidence": {
+    "groq": "Groq Free plan recorded on 2026-10-21 (kit-td1/TD1/five-model-summary-en.csv, column access_used)",
+    "openrouter": "native cost 0 returned by OpenRouter (cost_native in the trace files)"
+  }
+}

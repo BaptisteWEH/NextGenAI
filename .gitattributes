@@ -1,3 +1,9 @@
 # Keep the kit data byte for byte: their SHA-256 is checked against kit-td1/data/manifest.json
 kit-td1/data/*.csv -text
 kit-td1/data/*.sqlite binary
+
+# TD 3 data of the day: kept as received
+td3/day-prices.csv -text
+td3/traces-day-model.csv -text
+td3/traces-day-model.jsonl -text
+td3/modified-case-en.md -text
