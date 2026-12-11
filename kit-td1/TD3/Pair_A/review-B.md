@@ -1,7 +1,7 @@
-# TD 3 - Cross-review by Pair A of Pair B's decision
+# TD 3 - Review of Pair B's work by Pair A
 
 **Reviewers:** Edgar Merceron, Sacha Sommier (Pair A)
-**Reviewed:** [decision.md](../Pair%20B/decision.md), commit `b145a87` (11 December 2026)
+**Reviewed work (Pair B):** [decision.md](../Pair%20B/decision.md), commit `b145a87` (11 December 2026)
 
 ## What we recomputed
 
