@@ -1,17 +1,21 @@
 id,figure,value,unit,calculation
 T1,"call cost per question, 2. gpt-oss-120b alone",0.000398516,USD/question,kit-td1/TD3/Pair_A/configuration-table.csv line 3
 T2,"call cost per question, 8. optional fully priced quorum (gpt-oss-120b + gpt-oss-20b + qwen3.8-27b)",0.001558459,USD/question,kit-td1/TD3/Pair_A/configuration-table.csv line 9
-T3,"total per question at 200 USD/error, 2. gpt-oss-120b alone",10.000399,USD/question,0.000398516 + 1/20 x 200 + 0/20 x 2
-T4,"total per question at 200 USD/error, 8. optional fully priced quorum (gpt-oss-120b + gpt-oss-20b + qwen3.8-27b)",0.101558,USD/question,0.001558459 + 0/20 x 200 + 1/20 x 2
-T5,tipping point: cost of one error where configurations 2 and 8 cost the same,2.0232,USD/error,0.000398516 + 1/20 x E = 0.001558459 + 0/20 x E + 1/20 x 2
-T6,tipping point if the calls of configuration 8 cost 10 times more,2.3037,USD/error,same equation with 10 x the call cost of configuration 8
-U1,"95 % Wilson interval, wrong answers of configuration 8 (0 of 20)",0.0% to 16.1%,share of questions,"Wilson, n=20, z=1.96"
-U2,"95 % Wilson interval, wrong answers of configuration 2 (1 of 20)",0.9% to 23.6%,share of questions,"Wilson, n=20, z=1.96"
-U3,"95 % Wilson interval, no answers of configuration 8 (1 of 20)",0.9% to 23.6%,share of questions,"Wilson, n=20, z=1.96"
-U4,"cost of errors per question, configuration 8 at its upper bound",32.23,USD/question,0.1611 x 200
-U5,"total per question, configuration 8 at its upper bound",32.33,USD/question,0.001558459 + 0.1611 x 200 + 1/20 x 2
-U6,"total per question, configuration 2 at its upper bound",47.23,USD/question,0.000398516 + 0.2361 x 200 + 0/20 x 2
-U7,"total per question, configuration 8 at both upper bounds (errors and no answers)",32.70,USD/question,0.001558459 + 0.1611 x 200 + 0.2361 x 2
-U8,error rate of configuration 8 above which it costs more than configuration 2 as observed,4.95%,share of questions,(10.000399 - 0.001558459 - 0.10) / 200
-U9,questions with 0 wrong needed before the upper bound falls below that rate,74,questions,smallest n with z^2 / (n + z^2) < 0.0495; quick rule 3/n gives 61
+T3,"total per question at 154 per error, 2. gpt-oss-120b alone",7.700399,USD/question,"0.000398516 + 1/20 x 154 + 0/20 x 2.10; error 154 (kit-td1/TD3/Pair B/decision.md line 14), no answer 2.10 (line 15)"
+T4,"total per question at 154 per error, 8. optional fully priced quorum (gpt-oss-120b + gpt-oss-20b + qwen3.8-27b)",0.106558,USD/question,"0.001558459 + 0/20 x 154 + 1/20 x 2.10; error 154 (kit-td1/TD3/Pair B/decision.md line 14), no answer 2.10 (line 15)"
+T5,tipping point: cost of one error where configurations 2 and 8 cost the same,2.1232,USD/error,0.000398516 + 1/20 x E = 0.001558459 + 0/20 x E + 1/20 x 2.10
+T6,tipping point if the calls of configuration 8 cost 10 times more,2.4037,USD/error,same equation with 10 x the call cost of configuration 8
+U1,"95 % Wilson interval, wrong answers of configuration 8 (0 of 20)",0.0% to 16.1%,share of questions,"Wilson, n=20, z=1.96; upper bound 0.16113"
+U2,"95 % Wilson interval, wrong answers of configuration 2 (1 of 20)",0.9% to 23.6%,share of questions,"Wilson, n=20, z=1.96; upper bound 0.23614"
+U3,"95 % Wilson interval, no answers of configuration 8 (1 of 20)",0.9% to 23.6%,share of questions,"Wilson, n=20, z=1.96; upper bound 0.23614"
+U4,"cost of errors per question, configuration 8 at its upper bound",24.81,USD/question,0.16113 x 154
+U5,"total per question, configuration 8 at its upper bound",24.92,USD/question,0.001558459 + 0.16113 x 154 + 1/20 x 2.10
+U6,"total per question, configuration 2 at its upper bound",36.37,USD/question,0.000398516 + 0.23614 x 154 + 0/20 x 2.10
+U7,"total per question, configuration 8 at both upper bounds (errors and no answers)",25.31,USD/question,0.001558459 + 0.16113 x 154 + 0.23614 x 2.10
+U8,error rate of configuration 8 above which it costs more than configuration 2 as observed,4.93%,share of questions,(7.700399 - 0.001558459 - 1/20 x 2.10) / 154
+U9,questions with 0 wrong needed before the upper bound falls below that rate,75,questions,smallest n with z^2 / (n + z^2) < 0.0493; quick rule 3/n gives 61
 R1,review C: configuration 8 recomputed from traces-td1.csv x day-prices.csv,"0.031169180 (0.001558459 per question), 65 attempts, 7 refused",USD,"Pair A: 0.031169180, 65 attempts, 7 refused -> same"
+T7,decomposition of the tipping point: no answers part + calls part,2.1000 + 0.0232,USD/error,(1 - 0) no answer x 2.10 + 20 x (0.001558459 - 0.000398516)
+T8,tipping point between configuration 1 (gpt-oss-20b alone) and configuration 8,1.0635,USD/error,0.000208423 + 2/20 x E = 0.001558459 + 0/20 x E + 1/20 x 2.10
+T9,"total per question, configuration 8 with the check 'no row kept -> no answer' (3 no answers: C11, C06, C14)",0.316558,USD/question,0.001558459 + 0/20 x 154 + 3/20 x 2.10; right answer 0 in kit-td1/TD1/reference-td1.csv
+T10,tipping point with that check on configuration 8 only,6.3232,USD/error,0.000398516 + 1/20 x E = 0.001558459 + 3/20 x 2.10; with the check on both configurations the gap of no answers stays 1 and the tipping point stays 2.1232
