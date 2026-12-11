@@ -1,7 +1,7 @@
 {
-  "trace_files": ["kit-td1/TD1/traces-td1.csv", "td3/traces-day-model.csv"],
+  "trace_files": ["kit-td1/TD1/traces-td1.csv", "kit-td1/TD3/traces-day-model.csv"],
   "reference_file": "kit-td1/TD1/reference-td1.csv",
-  "price_file": "td3/day-prices.csv",
+  "price_file": "kit-td1/TD3/day-prices.csv",
   "vote_code": "kit-td1/skeleton-multi-llm-en.py",
   "routing_code": "kit-td1/TD2/atelier-routage.py",
   "configurations": [

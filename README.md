@@ -33,14 +33,13 @@ Each TD builds on the previous one. Read in this order:
 3. **TD 2, vote and routing:** [kit-td1/TD2/README.md](kit-td1/TD2/README.md). It covers the k-of-n
    vote on the TD 1 traces, then the wrong consensus, then the routing rule and the simulator.
    Report: [reports/td2.md](reports/td2.md).
-4. **TD 3, cost and choice of a configuration:** [td3/README.md](td3/README.md). It puts a cost and
+4. **TD 3, cost and choice of a configuration:** [kit-td1/TD3/README.md](kit-td1/TD3/README.md). It puts a cost and
    a result on each configuration, at the prices of 11 December.
 
 | Folder | Content |
 |---|---|
 | `kit-td1/` | Shared kit files: `skeleton-multi-llm-en.py` (with our `vote_k_sur_n`), `sandbox_sqlite.py`, `data/`, `check_access.py` |
-| `kit-td1/TD1/`, `kit-td1/TD2/` | Statement, our code and our evidence for TD 1 and TD 2 |
-| `td3/` | Data of the day, our code and our evidence for TD 3 (the October statement is in `kit-td1/TD3/`) |
+| `kit-td1/TD1/`, `TD2/`, `TD3/` | Statement, our code and our evidence for each session. `kit-td1/TD3/` is the `td3/` folder of the assignment |
 | `reports/` | One session report per TD |
 | `templates/` | Blank hand-in forms from the kit |
 | `lectures/` | Course slides |
@@ -79,7 +78,7 @@ python atelier-routage.py --rule kit
 TD 3, from the root of the repository (no network, no key):
 
 ```bash
-python td3/build_configuration_table.py
+python kit-td1/TD3/build_configuration_table.py
 ```
 
 ## Completed work

@@ -1,6 +1,7 @@
 # TD 3 - Cost and choice of a configuration
 
-Session of 11 December 2026. No model is called: everything is computed from the stored traces of
+Session of 11 December 2026. The files that the assignment places in `td3/` are in this folder,
+`kit-td1/TD3/`, next to `TD1/` and `TD2/`. No model is called: everything is computed from the stored traces of
 TD 1, our TD 2 vote and routing rule, and the data of the day.
 
 ## Rebuild the table
@@ -8,7 +9,7 @@ TD 1, our TD 2 vote and routing rule, and the data of the day.
 From the root of the repository (Python standard library and `requests`, no network, no key):
 
 ```bash
-python td3/build_configuration_table.py
+python kit-td1/TD3/build_configuration_table.py
 ```
 
 It rewrites `configuration-table.csv` and `call-costs.csv` and prints the summary below.
@@ -46,7 +47,7 @@ Lines 1, 2, 4, 6, 7 and 8 are real calls of TD 1. Line 3 is a replay, and line 5
 ## One call computed by hand
 
 Question C02, `openai/gpt-oss-120b`, attempt 1, cell `groq:openai/gpt-oss-120b:C02` of
-[traces-td1.csv](../kit-td1/TD1/traces-td1.csv): 632 input tokens and 534 output tokens. The 439
+[traces-td1.csv](../TD1/traces-td1.csv): 632 input tokens and 534 output tokens. The 439
 reasoning tokens are already inside the 534. Groq Developer prices dated 2026-12-02: 0.33 USD per
 million input tokens and 0.71 USD per million output tokens.
 
@@ -64,7 +65,7 @@ million input tokens and 0.71 USD per million output tokens.
 - **Cost per question.** The total divided by the twenty questions asked, not by the answers returned.
 - **Real spend.** A separate column, never added to the API equivalent. It is 0 because OpenRouter
   returned a native cost of 0, and the Groq Free plan is recorded on 2026-10-21 in
-  [five-model-summary-en.csv](../kit-td1/TD1/five-model-summary-en.csv), column `access_used`.
+  [five-model-summary-en.csv](../TD1/five-model-summary-en.csv), column `access_used`.
 - **Outcomes.** The last attempt gives the value. The value is decided first, by the model or by the
   vote, and compared with the reference afterwards. A member with no value stays in n and does not vote.
 - **`elapsed_seconds`.** Sum of the latencies, as if the calls ran one after the other, without the pauses.
