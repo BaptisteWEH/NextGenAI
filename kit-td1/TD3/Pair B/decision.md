@@ -11,8 +11,36 @@ over a period, computed by a model that writes the SQL query.
 
 | Event | Cost | Where it comes from |
 |---|---:|---|
-| Wrong answer (a wrong figure reaches the customer) | **200 USD** | Assumption, same order of magnitude as the example of Lecture 3, slide 33: complaint handling, correction, loss of trust. In a company, the business (customer service, finance) gives this figure. |
-| No answer (abstention: a person answers by hand, later) | **2 USD** | Assumption, Lecture 3, slide 33: a few minutes of an employee's time. In a company, it comes from the support team's cost per ticket. |
+| Wrong answer (a wrong figure reaches the customer) | **154 USD** | Complaint handling + commercial gesture + lost order (calculation below) |
+| No answer (abstention: a person answers by hand, later) | **2.10 USD** | 10 minutes of an employee (calculation below) |
+
+**Where these costs come from.** In a company, the business (customer service, finance) gives them. Here we
+build them from facts of our shop and of the labour market; the times and the gesture are our assumptions.
+
+| Input | Value | Source |
+|---|---:|---|
+| Average order amount | 71.19 EUR | `kit-td1/data/boutique.sqlite`: 397 orders, 2,826,250 cents in total (`SELECT AVG(o.quantity_product * p.price) FROM orders o JOIN product p USING(product_id)`) |
+| Hourly cost of an employee | 12.51 EUR/h | French gross minimum wage (SMIC) on 2026-12-01, [service-public.gouv.fr](https://entreprendre.service-public.gouv.fr/actualites/A19175). A lower bound: the real employer cost is higher. |
+
+- **Abstention: 2.10.** An employee answers by hand: open the database, write one SQL query on
+  `orders` and `product`, read the result, send it. The questions are simple (one sum over a period), so
+  we take **10 minutes**: `10 / 60 x 12.51 = 2.09`, rounded to **2.10**. The customer gets a correct
+  answer, only later, so there is no other cost.
+- **Error: 154.** A wrong figure reaches the customer, who notices it and complains:
+  - **complaint handling, 1 hour (12.51):** read the complaint, find the right figure, check it, answer
+    the customer. It takes longer than an abstention because the error must first be found;
+  - **commercial gesture, one average order (71.19):** the usual way for a shop to apologise is a refund
+    or a voucher; we take the amount of one average order of our shop;
+  - **lost sale, one average order (71.19):** a customer who saw a wrong figure trusts the shop less; we
+    count one order not placed. This is low: a customer places 7.94 orders on average from January to
+    September 2026 (same database), so losing the customer would cost far more.
+  - Total `12.51 + 71.19 + 71.19 = 154.89`, rounded to **154**.
+- **Why these values are prudent.** The minimum wage is the lowest possible hourly cost, and we count
+  only one lost order. The real cost of an error is probably higher, which would favour the quorum even
+  more. The decision does not depend on the exact values: it stays the same as long as an error costs
+  more than 2.12 (tipping point, section 4).
+- Shop amounts are in euros and call prices in dollars. We do not convert: calls cost less than
+  0.002 per question, so the exchange rate cannot change the decision.
 
 ## 2. Outcomes per configuration (out of 20 questions)
 
@@ -44,23 +72,23 @@ is impossible (check that the period contains orders before accepting 0).
 Formula (Lecture 3, slides 30 to 32):
 
 ```
-total = cost of calls per question + (wrong / 20) x 200 + (no answer / 20) x 2
+total = cost of calls per question + (wrong / 20) x 154 + (no answer / 20) x 2.10
 ```
 
 | Configuration | Calls per question (USD) | Errors part | Abstentions part | **Total per question (USD)** |
 |---|---:|---:|---:|---:|
-| 1. gpt-oss-20b alone | 0.000208 | 2/20 x 200 = 20.00 | 0 | **20.0002** |
-| 2. gpt-oss-120b alone | 0.000399 | 1/20 x 200 = 10.00 | 0 | **10.0004** |
-| 3. day model alone | N/A | 2/20 x 200 = 20.00 | 0 | **N/A** (at least 20.00) |
-| 4. TD 2 quorum | N/A | 0 | 5/20 x 2 = 0.50 | **N/A** (at least 0.50) |
-| 5. quorum of the day | N/A | 0 | 1/20 x 2 = 0.10 | **N/A** (at least 0.10) |
+| 1. gpt-oss-20b alone | 0.000208 | 2/20 x 154 = 15.40 | 0 | **15.4002** |
+| 2. gpt-oss-120b alone | 0.000399 | 1/20 x 154 = 7.70 | 0 | **7.7004** |
+| 3. day model alone | N/A | 2/20 x 154 = 15.40 | 0 | **N/A** (at least 15.40) |
+| 4. TD 2 quorum | N/A | 0 | 5/20 x 2.10 = 0.525 | **N/A** (at least 0.525) |
+| 5. quorum of the day | N/A | 0 | 1/20 x 2.10 = 0.105 | **N/A** (at least 0.105) |
 | 6. TD 2 routing rule, first route | 0.000358 | 0 | 0 | 0.0004, **incomplete** (see below) |
-| 8. 2 of 3: 120B, 20B, qwen | 0.001558 | 0 | 1/20 x 2 = 0.10 | **0.1016** |
+| 8. 2 of 3: 120B, 20B, qwen | 0.001558 | 0 | 1/20 x 2.10 = 0.105 | **0.1066** |
 
 N/A: no dated paid price exists for north-mini-code or for the day model, so the call cost is not
 known. It is N/A, not 0.
 
-Example for line 8: `0.001558459 + 0 x 200 / 20 + 1 x 2 / 20 = 0.101558 USD per question`.
+Example for line 8: `0.001558459 + 0 x 154 / 20 + 1 x 2.10 / 20 = 0.106558 USD per question`.
 
 The call cost is less than 0.002 USD per question everywhere it is known. The difference between the
 configurations comes almost entirely from the cost of errors.
@@ -71,14 +99,14 @@ configurations comes almost entirely from the cost of errors.
 
 - **Its check:** a value is shown to the customer only if at least 2 of the 3 models return it. When the
   vote abstains (1 of 20 here, C11), **no figure is shown**: the question goes to a person, who answers by
-  hand (cost 2 USD). There is no fallback model, so a fallback cannot show a wrong figure.
+  hand (cost 2.10 USD). There is no fallback model, so a fallback cannot show a wrong figure.
 - **Additional deterministic check** (from the wrong consensus of C02): a value of 0 is accepted only if
   the period contains no orders.
 
 **Why not the others:**
 
 - **Lines 1, 2, 3 (single model):** no check, and they are wrong 1 or 2 times of 20. Each error costs
-  200 USD, so 10 to 20 USD per question, about 100 to 200 times more than line 8. A single model
+  154 USD, so 7.70 to 15.40 USD per question, about 72 to 144 times more than line 8. A single model
   without a check is acceptable only for low stakes and with 20 of 20 right, which is not the case.
 - **Line 6 (routing rule):** its total of 0.0004 USD is the lowest, but it is not a real total. It counts
   the first route only. For a customer figure, our own TD 2 rule requires a quorum or a reference
@@ -86,18 +114,19 @@ configurations comes almost entirely from the cost of errors.
   twenty questions. We cannot compare it fairly.
 - **Line 5 (quorum of the day):** same outcomes as line 8 (0 wrong, 1 no answer), but its call cost is
   N/A because the day model has no paid price. We cannot prove what it costs.
-- **Line 4 (TD 2 quorum):** 0 wrong, but 5 no answers of 20 (0.50 USD per question), and call cost N/A.
+- **Line 4 (TD 2 quorum):** 0 wrong, but 5 no answers of 20 (0.525 USD per question), and call cost N/A.
 
 **Tipping point, for information (Pair C computes it in `analysis.md`):** between line 2 (120B alone)
-and line 8, the totals are equal when `0.000399 + E/20 = 0.001558 + 0.10`, so **E = 2.02 USD per error**.
-Below 2.02 USD per error, the single model is cheaper. Our use case (200 USD) is far above it, so the
+and line 8, the totals are equal when `0.000399 + E/20 = 0.001558 + 0.105`, so **E = 2.12 USD per error**.
+Below 2.12 USD per error, the single model is cheaper. Our use case (154 USD) is far above it, so the
 quorum.
 
 ## 5. What this decision does not cover
 
 - Twenty questions, one run each: "0 of 20 wrong" is an observation, not a guaranteed error rate. The
   95 % interval of 0 of 20 goes up to 16.1 % (Pair C re-reads the decision at this upper bound).
-- The 200 USD and 2 USD are our assumptions, not figures given by a business.
+- The 154 and 2.10 rest on assumed times (1 hour, 10 minutes) and an assumed gesture, not on figures given
+  by a business. The minimum wage underestimates the real employer cost.
 - Panel 8 was chosen after seeing the results, and two of its models come from the same maker (OpenAI),
   so their errors may be linked.
 - The day model lines are replayed (run of 2026-09-25), not calls of the day.
