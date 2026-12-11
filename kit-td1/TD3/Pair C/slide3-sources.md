@@ -1,6 +1,6 @@
 # TD 3 - Step 6: source of each figure of slide 3 (Pair C)
 
-Slide 3 ([slides-td3.md](../slides-td3.md), third slide) shows the recommended configuration, its tipping
+Slide 3 ([slides-td3.pptx](../slides-td3.pptx), slide 3) shows the recommended configuration, its tipping
 point and the uncertainty of the decision. Each figure has one line below, with
 its value, its evidence and its inputs. Paths start at the root of the repository. A trace is named by its
 `cell_id` (provider:model:question) in `kit-td1/TD1/traces-td1.csv`, because one SQL query can span several
